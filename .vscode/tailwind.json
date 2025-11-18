@@ -1,0 +1,29 @@
+{
+  "version": 1.1,
+  "atDirectives": [
+    {
+      "name": "@tailwind",
+      "description": "Use the @tailwind directive to insert Tailwind's base, components, utilities and variants styles into your CSS."
+    },
+    {
+      "name": "@apply",
+      "description": "Use @apply to inline any existing utility classes into your own custom CSS."
+    },
+    {
+      "name": "@layer",
+      "description": "Use the @layer directive to tell Tailwind which layer a set of custom styles belong to."
+    },
+    {
+      "name": "@theme",
+      "description": "Use @theme to define custom theme values inline in your CSS (Tailwind CSS v4)."
+    },
+    {
+      "name": "@custom-variant",
+      "description": "Use @custom-variant to define custom variants (Tailwind CSS v4)."
+    },
+    {
+      "name": "@import",
+      "description": "Import external CSS files."
+    }
+  ]
+}

@@ -1,0 +1,514 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Sharpened premium purple and cyan color palette - Enhanced saturation & contrast */
+  --background: oklch(1 0 0); /* Pure white #ffffff */
+  --foreground: oklch(0.2 0.015 264); /* Deeper gray #1f2937 - sharper text */
+  --card: oklch(0.99 0.005 264); /* Crisper white #fefefe */
+  --card-foreground: oklch(0.2 0.015 264); /* Deeper gray #1f2937 */
+  --popover: oklch(1 0 0); /* Pure white #ffffff */
+  --popover-foreground: oklch(0.2 0.015 264); /* Deeper gray #1f2937 */
+  --primary: oklch(
+    0.58 0.24 270
+  ); /* Vibrant purple #7c3aed - increased saturation */
+  --primary-foreground: oklch(1 0 0); /* Pure white */
+  --secondary: oklch(
+    0.62 0.18 195
+  ); /* Sharper cyan #06b6d4 - increased saturation */
+  --secondary-foreground: oklch(1 0 0); /* Pure white */
+  --muted: oklch(0.96 0.005 264); /* Subtle gray #f1f5f9 */
+  --muted-foreground: oklch(0.42 0.015 264); /* Sharper muted text #475569 */
+  --accent: oklch(0.65 0.2 195); /* Electric cyan #0ea5e9 - more vibrant */
+  --accent-foreground: oklch(1 0 0); /* Pure white */
+  --destructive: oklch(0.577 0.26 27.325); /* Sharper red #dc2626 */
+  --destructive-foreground: oklch(1 0 0); /* Pure white */
+  --border: oklch(0.88 0.008 264); /* Defined borders #e2e8f0 */
+  --input: oklch(1 0 0); /* Pure white */
+  --ring: oklch(0.58 0.24 270 / 0.6); /* Stronger purple focus ring */
+  --chart-1: oklch(0.58 0.24 270); /* Vibrant purple */
+  --chart-2: oklch(0.62 0.18 195); /* Sharper cyan */
+  --chart-3: oklch(0.68 0.22 270); /* Bright violet #a78bfa */
+  --chart-4: oklch(0.72 0.15 195); /* Light cyan #22d3ee */
+  --chart-5: oklch(0.48 0.26 270); /* Deep purple #6d28d9 */
+  --radius: 0.75rem; /* Premium rounded corners */
+  --sidebar: oklch(0.99 0.005 264); /* Crisp white */
+  --sidebar-foreground: oklch(0.2 0.015 264); /* Sharp text */
+  --sidebar-primary: oklch(0.58 0.24 270); /* Vibrant purple */
+  --sidebar-primary-foreground: oklch(1 0 0); /* Pure white */
+  --sidebar-accent: oklch(0.65 0.2 195); /* Electric cyan */
+  --sidebar-accent-foreground: oklch(1 0 0); /* Pure white */
+  --sidebar-border: oklch(0.88 0.008 264); /* Defined borders */
+  --sidebar-ring: oklch(0.58 0.24 270 / 0.6); /* Strong focus ring */
+
+  /* Sharpened gradient variables - more vibrant transitions */
+  --gradient-primary: linear-gradient(
+    135deg,
+    oklch(0.58 0.24 270),
+    oklch(0.68 0.22 270)
+  );
+  --gradient-accent: linear-gradient(
+    135deg,
+    oklch(0.62 0.18 195),
+    oklch(0.72 0.15 195)
+  );
+  --gradient-hero: linear-gradient(135deg, oklch(0.99 0.005 264), oklch(1 0 0));
+  --gradient-purple-cyan: linear-gradient(
+    135deg,
+    oklch(0.58 0.24 270),
+    oklch(0.65 0.2 195)
+  );
+
+  /* Updated font variables for DM Sans */
+  --font-dm-sans: "DM Sans", sans-serif;
+  --font-dm-sans-bold: "DM Sans", sans-serif;
+}
+
+.dark {
+  /* Sharpened dark mode - Enhanced contrast & vibrant colors */
+  --background: oklch(
+    0.06 0.015 264
+  ); /* Deeper black #0a0f1e - more contrast */
+  --foreground: oklch(0.98 0.005 264); /* Brighter white #fafafa */
+  --card: oklch(0.1 0.015 264); /* Sharper dark card #151d2f */
+  --card-foreground: oklch(0.98 0.005 264); /* Brighter white */
+  --popover: oklch(0.08 0.015 264); /* Deep popover background */
+  --popover-foreground: oklch(0.98 0.005 264); /* Brighter white */
+  --primary: oklch(0.7 0.22 270); /* Electric purple #a78bfa - more vibrant */
+  --primary-foreground: oklch(0.06 0.015 264); /* Deep dark text */
+  --secondary: oklch(0.22 0.015 264); /* Defined gray #1e293b */
+  --secondary-foreground: oklch(0.98 0.005 264); /* Brighter white */
+  --muted: oklch(0.2 0.015 264); /* Deeper muted #1a2332 */
+  --muted-foreground: oklch(0.6 0.015 264); /* Sharper muted text #64748b */
+  --accent: oklch(0.75 0.18 195); /* Brilliant cyan #22d3ee - highly vibrant */
+  --accent-foreground: oklch(0.06 0.015 264); /* Deep dark text */
+  --destructive: oklch(0.68 0.24 25); /* Vivid red #f87171 */
+  --destructive-foreground: oklch(0.98 0.005 264); /* Brighter white */
+  --border: oklch(0.28 0.015 264); /* Stronger borders #293548 */
+  --input: oklch(0.22 0.015 264); /* Defined input background */
+  --ring: oklch(0.7 0.22 270 / 0.7); /* Stronger purple focus ring */
+  --chart-1: oklch(0.7 0.22 270); /* Electric purple */
+  --chart-2: oklch(0.75 0.18 195); /* Brilliant cyan */
+  --chart-3: oklch(0.65 0.2 195); /* Vibrant teal #06b6d4 */
+  --chart-4: oklch(0.6 0.24 270); /* Rich purple #8b5cf6 */
+  --chart-5: oklch(0.52 0.26 270); /* Deep violet #7c3aed */
+  --sidebar: oklch(0.1 0.015 264); /* Sharp sidebar */
+  --sidebar-foreground: oklch(0.98 0.005 264); /* Bright text */
+  --sidebar-primary: oklch(0.7 0.22 270); /* Electric purple */
+  --sidebar-primary-foreground: oklch(0.06 0.015 264); /* Deep dark */
+  --sidebar-accent: oklch(0.22 0.015 264); /* Defined accent */
+  --sidebar-accent-foreground: oklch(0.98 0.005 264); /* Bright text */
+  --sidebar-border: oklch(0.28 0.015 264); /* Strong borders */
+  --sidebar-ring: oklch(0.7 0.22 270 / 0.7); /* Strong focus */
+
+  /* Sharpened dark mode gradients - more vibrant */
+  --gradient-primary: linear-gradient(
+    135deg,
+    oklch(0.7 0.22 270),
+    oklch(0.75 0.18 195)
+  );
+  --gradient-accent: linear-gradient(
+    135deg,
+    oklch(0.75 0.18 195),
+    oklch(0.7 0.22 270)
+  );
+  --gradient-hero: linear-gradient(
+    135deg,
+    oklch(0.1 0.015 264),
+    oklch(0.06 0.015 264)
+  );
+  --gradient-purple-cyan: linear-gradient(
+    135deg,
+    oklch(0.7 0.22 270),
+    oklch(0.75 0.18 195)
+  );
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    /* Enhanced body styling for premium feel */
+    font-feature-settings: "rlig" 1, "calt" 1;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    /* Sharpened heading typography - increased contrast */
+    font-family: var(--font-dm-sans-bold);
+    font-weight: 700;
+    letter-spacing: -0.035em; /* Tighter tracking for sharper look */
+    line-height: 1.15; /* Slightly tighter line-height */
+    color: oklch(0.15 0.02 264); /* Deeper heading color for more contrast */
+  }
+
+  /* Added consistent container system for proper centering */
+  .container {
+    @apply mx-auto w-full;
+    max-width: 1280px;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+
+  /* Section Spacing */
+  .section-padding {
+    @apply py-16 sm:py-20 lg:py-24; /* Was py-20 sm:py-28 lg:py-32 */
+  }
+
+  .section-padding-lg {
+    @apply py-20 sm:py-24 lg:py-28; /* Was py-24 sm:py-32 lg:py-40 */
+  }
+
+  /* Added premium utility classes */
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+  .gradient-accent {
+    background: var(--gradient-accent);
+  }
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+  /* Added new purple-cyan gradient utility */
+  .gradient-purple-cyan {
+    background: var(--gradient-purple-cyan);
+  }
+
+  /* Sharpened glass morphism - stronger blur and borders */
+  .glass {
+    backdrop-filter: blur(20px) saturate(200%);
+    background-color: rgba(255, 255, 255, 0.85);
+    border: 1.5px solid rgba(124, 58, 237, 0.15); /* Purple tinted border */
+    box-shadow: 0 8px 32px rgba(124, 58, 237, 0.08); /* Subtle purple shadow */
+  }
+
+  .glass-dark {
+    backdrop-filter: blur(20px) saturate(200%);
+    background-color: rgba(10, 15, 30, 0.85);
+    border: 1.5px solid rgba(167, 139, 250, 0.2); /* Brighter purple border */
+    box-shadow: 0 8px 32px rgba(167, 139, 250, 0.12);
+  }
+
+  /* Sharpened shadow system - more defined depth */
+  .shadow-premium {
+    box-shadow: 0 10px 30px -5px rgba(124, 58, 237, 0.15),
+      0 25px 50px -12px rgba(0, 0, 0, 0.3);
+  }
+
+  .shadow-premium-lg {
+    box-shadow: 0 20px 40px -8px rgba(124, 58, 237, 0.2),
+      0 35px 70px -15px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Enhanced focus states */
+  .focus-premium:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px var(--ring);
+  }
+}
+
+/* Added premium animation keyframes */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 25px rgba(124, 58, 237, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 50px rgba(124, 58, 237, 0.8),
+      0 0 80px rgba(14, 165, 233, 0.6);
+  }
+}
+
+@keyframes gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes slideInFromLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInFromRight {
+  0% {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInFromBottom {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes morphing-blob {
+  0%,
+  100% {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    transform: translate3d(0, 0, 0) rotateZ(0deg);
+  }
+  34% {
+    border-radius: 70% 60% 70% 30% / 50% 60% 30% 60%;
+    transform: translate3d(0, -5px, 0) rotateZ(-5deg);
+  }
+  67% {
+    border-radius: 100% 60% 60% 100% / 100% 100% 60% 60%;
+    transform: translate3d(0, 5px, 0) rotateZ(5deg);
+  }
+}
+
+@keyframes text-shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes particle-float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 1;
+  }
+  33% {
+    transform: translateY(-30px) rotate(120deg);
+    opacity: 0.8;
+  }
+  66% {
+    transform: translateY(-60px) rotate(240deg);
+    opacity: 0.6;
+  }
+}
+
+/* Premium animation classes */
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 3s ease infinite;
+}
+
+.animate-slide-in-left {
+  animation: slideInFromLeft 0.6s ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInFromRight 0.6s ease-out forwards;
+}
+
+.animate-slide-in-bottom {
+  animation: slideInFromBottom 0.6s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.5s ease-out forwards;
+}
+
+.animate-morphing-blob {
+  animation: morphing-blob 20s ease-in-out infinite;
+}
+
+.animate-text-shimmer {
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    var(--primary) 45%,
+    var(--accent) 55%,
+    transparent 75%
+  );
+  background-size: 200% 100%;
+  animation: text-shimmer 2s infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.animate-particle-float {
+  animation: particle-float 8s ease-in-out infinite;
+}
+
+/* Sharpened hover animations - more dramatic lift */
+.hover-lift {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-lift:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 15px 35px -5px rgba(124, 58, 237, 0.25),
+    0 30px 60px -15px rgba(0, 0, 0, 0.35);
+}
+
+.hover-glow {
+  transition: all 0.25s ease;
+  position: relative;
+}
+
+.hover-glow::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2.5px;
+  background: linear-gradient(
+    135deg,
+    rgba(124, 58, 237, 0.8),
+    rgba(14, 165, 233, 0.8)
+  );
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: xor;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.hover-glow:hover::before {
+  opacity: 1;
+  filter: blur(1px); /* Slight blur for softer glow effect */
+}
+
+/* Stagger animation delays */
+.stagger-1 {
+  animation-delay: 0.1s;
+}
+.stagger-2 {
+  animation-delay: 0.2s;
+}
+.stagger-3 {
+  animation-delay: 0.3s;
+}
+.stagger-4 {
+  animation-delay: 0.4s;
+}
+.stagger-5 {
+  animation-delay: 0.5s;
+}
+.stagger-6 {
+  animation-delay: 0.6s;
+}
+
+/* Scroll-triggered animations */
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-animate {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .scroll-animate.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Premium loading states */
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: text-shimmer 1.5s infinite;
+}
+
+/* Enhanced focus states for accessibility */
+.focus-premium:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px var(--ring);
+  transition: all 0.2s ease;
+}
+
+/* Magnetic button effect */
+.magnetic-button {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.magnetic-button:hover {
+  transform: scale(1.05);
+}
+
+.magnetic-button:active {
+  transform: scale(0.95);
+}
