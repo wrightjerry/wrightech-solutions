@@ -75,7 +75,7 @@ export default function ContactForm() {
           timeline: formData.timeline || "Not specified",
           project_types: formData.projectTypes.join(", ") || "Not specified",
           message: formData.message,
-          to_email: "support@wrightech.io",
+          botcheck: "",
         }),
       });
 

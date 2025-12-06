@@ -59,7 +59,7 @@ export default function PrivacyPage() {
           <h2>Contact Us</h2>
           <p>
             If you have any questions about this Privacy Policy, please contact us at{" "}
-            <a href="mailto:privacy@wrigtech.io">privacy@wrigtech.io</a>.
+            <a href="mailto:privacy@wrightech.io">privacy@wrightech.io</a>.
           </p>
         </div>
       </div>

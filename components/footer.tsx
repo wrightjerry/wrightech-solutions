@@ -1,30 +1,31 @@
-"use client"
+"use client";
 
-import type React from "react"
+import type React from "react";
 
-import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Linkedin, Twitter, Github, Mail, Send, Sparkles } from "lucide-react"
-import { motion } from "framer-motion"
-import { useState } from "react"
+import Link from "next/link";
+import Image from "next/image";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Linkedin, Twitter, Github, Mail, Send, Sparkles } from "lucide-react";
+import { motion } from "framer-motion";
+import { useState } from "react";
 
 export function Footer() {
-  const [email, setEmail] = useState("")
-  const [isSubscribed, setIsSubscribed] = useState(false)
-  const [isLoading, setIsLoading] = useState(false)
+  const [email, setEmail] = useState("");
+  const [isSubscribed, setIsSubscribed] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleNewsletterSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!email) return
+    e.preventDefault();
+    if (!email) return;
 
-    setIsLoading(true)
+    setIsLoading(true);
     // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1000))
-    setIsLoading(false)
-    setIsSubscribed(true)
-    setEmail("")
-  }
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    setIsLoading(false);
+    setIsSubscribed(true);
+    setEmail("");
+  };
 
   return (
     <footer className="border-t bg-muted/50 relative overflow-hidden">
@@ -61,21 +62,46 @@ export function Footer() {
             viewport={{ once: true }}
           >
             <motion.div
-              className="font-heading text-lg font-bold gradient-primary bg-clip-text text-transparent"
               whileHover={{ scale: 1.05 }}
               transition={{ duration: 0.2 }}
             >
-              WRIGHTECH SOLUTIONS
+              <Image
+                src="/wrightech.png"
+                alt="Wrightech Solutions"
+                width={180}
+                height={45}
+                className="h-auto w-auto max-h-10"
+              />
             </motion.div>
             <p className="text-sm text-muted-foreground">
               AI Chatbots, Full-Stack Apps & Automation Systems That Drive ROI
             </p>
             <div className="flex space-x-4">
               {[
-                { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn", color: "hover:text-blue-600" },
-                { icon: Twitter, href: "https://twitter.com", label: "Twitter", color: "hover:text-blue-400" },
-                { icon: Github, href: "https://github.com", label: "GitHub", color: "hover:text-gray-600" },
-                { icon: Mail, href: "mailto:support@wrightech.io", label: "Email", color: "hover:text-primary" },
+                {
+                  icon: Linkedin,
+                  href: "https://linkedin.com",
+                  label: "LinkedIn",
+                  color: "hover:text-blue-600",
+                },
+                {
+                  icon: Twitter,
+                  href: "https://twitter.com",
+                  label: "Twitter",
+                  color: "hover:text-blue-400",
+                },
+                {
+                  icon: Github,
+                  href: "https://github.com",
+                  label: "GitHub",
+                  color: "hover:text-gray-600",
+                },
+                {
+                  icon: Mail,
+                  href: "mailto:support@wrightech.io",
+                  label: "Email",
+                  color: "hover:text-primary",
+                },
               ].map((social, index) => (
                 <motion.div
                   key={social.label}
@@ -86,7 +112,12 @@ export function Footer() {
                   whileHover={{ y: -3, scale: 1.1 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  <Button variant="ghost" size="icon" asChild className={`transition-all duration-300 ${social.color}`}>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    asChild
+                    className={`transition-all duration-300 ${social.color}`}
+                  >
                     <Link href={social.href} aria-label={social.label}>
                       <social.icon className="h-4 w-4" />
                     </Link>
@@ -107,17 +138,26 @@ export function Footer() {
             <h3 className="font-heading text-sm font-semibold">Services</h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link href="/services/ai-chatbots" className="text-muted-foreground hover:text-foreground">
+                <Link
+                  href="/services/ai-chatbots"
+                  className="text-muted-foreground hover:text-foreground"
+                >
                   AI Chatbots
                 </Link>
               </li>
               <li>
-                <Link href="/services/full-stack" className="text-muted-foreground hover:text-foreground">
+                <Link
+                  href="/services/full-stack"
+                  className="text-muted-foreground hover:text-foreground"
+                >
                   Full-Stack Development
                 </Link>
               </li>
               <li>
-                <Link href="/services/automation" className="text-muted-foreground hover:text-foreground">
+                <Link
+                  href="/services/automation"
+                  className="text-muted-foreground hover:text-foreground"
+                >
                   AI Automation
                 </Link>
               </li>
@@ -135,27 +175,42 @@ export function Footer() {
             <h3 className="font-heading text-sm font-semibold">Company</h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link href="/about" className="text-muted-foreground hover:text-foreground">
+                <Link
+                  href="/about"
+                  className="text-muted-foreground hover:text-foreground"
+                >
                   About
                 </Link>
               </li>
               <li>
-                <Link href="/case-studies" className="text-muted-foreground hover:text-foreground">
+                <Link
+                  href="/case-studies"
+                  className="text-muted-foreground hover:text-foreground"
+                >
                   Case Studies
                 </Link>
               </li>
               <li>
-                <Link href="/process" className="text-muted-foreground hover:text-foreground">
+                <Link
+                  href="/process"
+                  className="text-muted-foreground hover:text-foreground"
+                >
                   Process
                 </Link>
               </li>
               <li>
-                <Link href="/tech-stack" className="text-muted-foreground hover:text-foreground">
+                <Link
+                  href="/tech-stack"
+                  className="text-muted-foreground hover:text-foreground"
+                >
                   Tech Stack
                 </Link>
               </li>
               <li>
-                <Link href="/pricing" className="text-muted-foreground hover:text-foreground">
+                <Link
+                  href="/pricing"
+                  className="text-muted-foreground hover:text-foreground"
+                >
                   Pricing
                 </Link>
               </li>
@@ -174,7 +229,9 @@ export function Footer() {
               <Sparkles className="w-4 h-4 text-primary" />
               Stay Updated
             </h3>
-            <p className="text-sm text-muted-foreground">Get the latest insights on AI and automation.</p>
+            <p className="text-sm text-muted-foreground">
+              Get the latest insights on AI and automation.
+            </p>
 
             {isSubscribed ? (
               <motion.div
@@ -182,10 +239,15 @@ export function Footer() {
                 animate={{ opacity: 1, scale: 1 }}
                 className="p-3 bg-primary/10 border border-primary/20 rounded-md text-center"
               >
-                <p className="text-sm text-primary font-medium">✨ Thanks for subscribing!</p>
+                <p className="text-sm text-primary font-medium">
+                  ✨ Thanks for subscribing!
+                </p>
               </motion.div>
             ) : (
-              <form onSubmit={handleNewsletterSubmit} className="flex space-x-2">
+              <form
+                onSubmit={handleNewsletterSubmit}
+                className="flex space-x-2"
+              >
                 <Input
                   type="email"
                   placeholder="Enter your email"
@@ -194,12 +256,21 @@ export function Footer() {
                   onChange={(e) => setEmail(e.target.value)}
                   required
                 />
-                <Button type="submit" size="sm" disabled={isLoading} className="relative overflow-hidden group">
+                <Button
+                  type="submit"
+                  size="sm"
+                  disabled={isLoading}
+                  className="relative overflow-hidden group"
+                >
                   {isLoading ? (
                     <motion.div
                       className="w-4 h-4 border-2 border-white border-t-transparent rounded-full"
                       animate={{ rotate: 360 }}
-                      transition={{ duration: 1, repeat: Number.POSITIVE_INFINITY, ease: "linear" }}
+                      transition={{
+                        duration: 1,
+                        repeat: Number.POSITIVE_INFINITY,
+                        ease: "linear",
+                      }}
                     />
                   ) : (
                     <Send className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
@@ -217,7 +288,9 @@ export function Footer() {
           transition={{ duration: 0.6, delay: 0.4 }}
           viewport={{ once: true }}
         >
-          <p className="text-sm text-muted-foreground">© 2025 WRIGHTECH SOLUTIONS. All rights reserved.</p>
+          <p className="text-sm text-muted-foreground">
+            © 2025 WRIGHTECH SOLUTIONS. All rights reserved.
+          </p>
           <div className="flex space-x-4 mt-4 sm:mt-0">
             {[
               { href: "/legal/privacy", label: "Privacy Policy" },
@@ -243,5 +316,5 @@ export function Footer() {
         </motion.div>
       </div>
     </footer>
-  )
+  );
 }

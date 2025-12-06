@@ -61,14 +61,14 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
-  metadataBase: new URL("https://wrigtech.io"),
+  metadataBase: new URL("https://wrightech.io"),
   alternates: {
     canonical: "/",
   },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://wrigtech.io",
+    url: "https://wrightech.io",
     title: "WRIGHTECH SOLUTIONS - SaaS Development & AI Automation Agency",
     description:
       "We build scalable SaaS platforms with subscription management, customer success automation, and native integrations that reduce churn and accelerate growth.",
@@ -117,10 +117,8 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <link rel="manifest" href="/manifest.json" />
+        <link rel="icon" href="/wrightechlogo.png" type="image/png" />
+        <link rel="apple-touch-icon" href="/wrightechlogo.png" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -128,8 +126,8 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "Organization",
               name: "WRIGHTECH SOLUTIONS",
-              url: "https://wrigtech.io",
-              logo: "https://wrigtech.io/logo.png",
+              url: "https://wrightech.io",
+              logo: "https://wrightech.io/wrightechlogo.png",
               description:
                 "Full-service SaaS development agency specializing in multi-tenant platforms, customer success automation, and revenue-driving integrations for scaling SaaS businesses.",
               founder: {

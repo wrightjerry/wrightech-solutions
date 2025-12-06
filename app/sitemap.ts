@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { getAllCaseStudies, type CaseStudy } from "@/lib/case-studies";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = "https://wrigtech.io";
+  const baseUrl = "https://wrightech.io";
 
   // Static pages
   const staticPages = [

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Menu } from "lucide-react";
@@ -68,9 +69,14 @@ export function Header() {
             href="/"
             className="flex items-center gap-2 rounded-lg px-3 py-2 text-primary transition-colors hover:text-primary/80"
           >
-            <span className="text-lg font-bold tracking-wider">
-              WRIGHTECH SOLUTIONS
-            </span>
+            <Image
+              src="/wrightech.png"
+              alt="Wrightech Solutions"
+              width={250}
+              height={62}
+              className="h-auto w-auto max-h-12"
+              priority
+            />
           </Link>
         </motion.div>
 
@@ -181,7 +187,13 @@ export function Header() {
                     className="font-heading text-lg font-bold"
                     onClick={() => setIsOpen(false)}
                   >
-                    WRIGHTECH SOLUTIONS
+                    <Image
+                      src="/wrightech.png"
+                      alt="Wrightech Solutions"
+                      width={220}
+                      height={55}
+                      className="h-auto w-auto max-h-11"
+                    />
                   </Link>
                   <div className="space-y-2">
                     <div className="font-medium">Services</div>

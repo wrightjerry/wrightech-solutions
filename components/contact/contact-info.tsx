@@ -35,10 +35,10 @@ export default function ContactInfo() {
                   <div className="flex-1">
                     <p className="text-sm text-muted-foreground mb-1">Email</p>
                     <a
-                      href="mailto:hello@wrightech.io"
+                      href="mailto:support@wrightech.io"
                       className="text-sm font-medium text-primary hover:underline"
                     >
-                      hello@wrightech.io
+                      support@wrightech.io
                     </a>
                   </div>
                 </div>
