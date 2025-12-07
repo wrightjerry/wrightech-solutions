@@ -20,7 +20,7 @@ export default function ContactPage() {
       <ContactHero />
       <div className="py-12 bg-gradient-to-b from-background via-muted/20 to-background">
         <div className="container mx-auto px-4 max-w-7xl">
-          <div className="grid lg:grid-cols-3 gap-8">
+          <div className="grid gap-6 sm:gap-8 lg:grid-cols-3">
             {/* Main Form - Takes 2 columns */}
             <div className="lg:col-span-2">
               <ContactForm />

@@ -12,45 +12,45 @@ import { ArrowRight, Rocket, Users, Zap } from "lucide-react";
 
 const caseStudies = [
   {
-    title: "B2B SaaS Platform - Project Management Tool",
-    industry: "SaaS",
+    title: "AI-Powered Financial Translation Platform",
+    industry: "Finance/Forex",
     description:
-      "Built multi-tenant SaaS platform with Stripe billing, team workspaces, and real-time collaboration. Scaled to 5,000+ active users.",
+      "Proprietary AI translation platform for 20-year financial translation agency, reducing costs by 70% while maintaining 96% accuracy and enabling competitive pricing.",
     results: [
-      { metric: "MRR Growth", value: "+240%" },
-      { metric: "Churn Rate", value: "3.2%" },
-      { metric: "NPS Score", value: "72" },
+      { metric: "Cost Reduction", value: "70%" },
+      { metric: "Turnaround Time", value: "85% faster" },
+      { metric: "Profit Margin", value: "+120%" },
     ],
-    technologies: ["Next.js", "PostgreSQL", "Stripe", "WebSockets"],
-    slug: "saas-project-management",
+    technologies: ["React", "TypeScript", "MongoDB", "DeepL API", "OpenAI"],
+    slug: "hqls-translation-platform",
     icon: Rocket,
   },
   {
-    title: "Customer Success Automation - SaaS Analytics",
-    industry: "SaaS",
+    title: "AI Chatbot Consulting Platform - Kefford Playbooks",
+    industry: "Business Consulting",
     description:
-      "Automated onboarding, health scoring, and churn prediction system that reduced customer churn by 62% and increased expansion revenue.",
+      "Built 'A.C.T.' AI chatbot delivering personalized business consulting playbooks in 10 minutes with 60%+ conversion rates and 20-30% ROI guarantees.",
     results: [
-      { metric: "Churn Reduction", value: "-62%" },
-      { metric: "Expansion MRR", value: "+180%" },
-      { metric: "Time-to-Value", value: "3x faster" },
+      { metric: "Automation", value: "100%" },
+      { metric: "Conversion Rate", value: "60%+" },
+      { metric: "Delivery Time", value: "10 min" },
     ],
-    technologies: ["LangChain", "n8n", "Segment", "Intercom API"],
-    slug: "customer-success-automation",
+    technologies: ["Chatfuel", "Google Docs API", "Stripe", "OpenAI GPT-4"],
+    slug: "kefford-consulting-act-bot",
     icon: Users,
   },
   {
-    title: "Native Integrations - CRM Sync Platform",
-    industry: "SaaS",
+    title: "Case Flow Investigator - AI Investigation Platform",
+    industry: "Legal/Investigation",
     description:
-      "Built 15+ native integrations (Salesforce, HubSpot, Pipedrive) with OAuth 2.0, webhook syncing, and Zapier app.",
+      "Revolutionary AI platform for private investigators with 4-minute report generation, RAG-powered analysis, and autonomous AI assistant—reducing report writing by 90%.",
     results: [
-      { metric: "Integration Users", value: "+85%" },
-      { metric: "API Uptime", value: "99.9%" },
-      { metric: "Sync Speed", value: "4x faster" },
+      { metric: "Report Time", value: "90% reduction" },
+      { metric: "Billable Hours", value: "+156%" },
+      { metric: "Case Throughput", value: "+180%" },
     ],
-    technologies: ["OAuth 2.0", "Webhooks", "Redis", "PostgreSQL"],
-    slug: "native-integrations",
+    technologies: ["React", "Node.js", "MongoDB", "OpenAI GPT-5", "RAG"],
+    slug: "case-flow-investigator",
     icon: Zap,
   },
 ];
@@ -61,14 +61,15 @@ export function CaseStudies() {
       <div className="container px-4">
         <div className="mx-auto max-w-2xl text-center mb-16">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl mb-4">
-            SaaS Success Stories
+            Real Client Success Stories
           </h2>
           <p className="text-lg text-muted-foreground">
-            Real growth metrics from SaaS platforms we've built and scaled
+            Transformative AI and automation solutions with measurable business
+            impact
           </p>
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-3">
+        <div className="grid gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-3">
           {caseStudies.map((study, index) => (
             <Card
               key={index}
@@ -128,7 +129,7 @@ export function CaseStudies() {
         <div className="text-center mt-12">
           <Button asChild size="lg" className="gradient-primary">
             <Link href="/case-studies">
-              View All SaaS Case Studies
+              View All Case Studies
               <ArrowRight className="ml-2 h-5 w-5" />
             </Link>
           </Button>

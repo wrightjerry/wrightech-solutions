@@ -1,13 +1,27 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Search, Layers, Code, Shield, Rocket, CheckCircle } from "lucide-react"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import {
+  Search,
+  Layers,
+  Code,
+  Shield,
+  Rocket,
+  CheckCircle,
+} from "lucide-react";
 
 const processSteps = [
   {
     icon: Search,
     title: "Discovery & Planning",
     duration: "1-2 weeks",
-    description: "Deep dive into your business needs, technical requirements, and success metrics",
+    description:
+      "Deep dive into your business needs, technical requirements, and success metrics",
     deliverables: [
       "Requirements documentation",
       "Technical architecture plan",
@@ -26,7 +40,8 @@ const processSteps = [
     icon: Layers,
     title: "Architecture & Design",
     duration: "1-2 weeks",
-    description: "Design scalable system architecture with security and performance in mind",
+    description:
+      "Design scalable system architecture with security and performance in mind",
     deliverables: [
       "System architecture diagrams",
       "Database schema design",
@@ -45,7 +60,8 @@ const processSteps = [
     icon: Code,
     title: "Development & Implementation",
     duration: "4-12 weeks",
-    description: "Agile development with regular progress updates and feedback loops",
+    description:
+      "Agile development with regular progress updates and feedback loops",
     deliverables: [
       "Working software increments",
       "Code documentation and comments",
@@ -64,7 +80,8 @@ const processSteps = [
     icon: Shield,
     title: "QA, Security & Compliance",
     duration: "1-2 weeks",
-    description: "Comprehensive testing, security audits, and compliance verification",
+    description:
+      "Comprehensive testing, security audits, and compliance verification",
     deliverables: [
       "Test results and coverage reports",
       "Security audit documentation",
@@ -83,7 +100,8 @@ const processSteps = [
     icon: Rocket,
     title: "Launch & Handoff",
     duration: "1 week",
-    description: "Smooth deployment with documentation, training, and ongoing support setup",
+    description:
+      "Smooth deployment with documentation, training, and ongoing support setup",
     deliverables: [
       "Production deployment",
       "User training materials",
@@ -98,16 +116,19 @@ const processSteps = [
       "Post-launch support planning",
     ],
   },
-]
+];
 
 export function ProcessTimeline() {
   return (
     <section className="py-20 sm:py-32">
       <div className="container px-4">
         <div className="mx-auto max-w-2xl text-center mb-16">
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl mb-4">Development Timeline</h2>
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl mb-4">
+            Development Timeline
+          </h2>
           <p className="text-lg text-muted-foreground">
-            Each phase builds upon the previous one, ensuring quality and alignment with your business goals
+            Each phase builds upon the previous one, ensuring quality and
+            alignment with your business goals
           </p>
         </div>
 
@@ -116,20 +137,31 @@ export function ProcessTimeline() {
             <div key={index} className="relative">
               <Card className="overflow-hidden">
                 <CardHeader>
-                  <div className="flex items-start justify-between mb-4">
-                    <div className="flex items-center space-x-4">
-                      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-accent/10">
-                        <step.icon className="h-8 w-8 text-accent" />
+                  <div className="flex flex-col sm:flex-row items-start justify-between mb-4 gap-4">
+                    <div className="flex items-start sm:items-center space-x-3 sm:space-x-4 flex-1">
+                      <div className="flex h-12 w-12 sm:h-16 sm:w-16 items-center justify-center rounded-full bg-accent/10 flex-shrink-0">
+                        <step.icon className="h-6 w-6 sm:h-8 sm:w-8 text-accent" />
                       </div>
-                      <div>
-                        <div className="flex items-center space-x-3 mb-2">
-                          <CardTitle className="text-2xl">{step.title}</CardTitle>
-                          <Badge variant="secondary">{step.duration}</Badge>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 mb-2">
+                          <CardTitle className="text-xl sm:text-2xl">
+                            {step.title}
+                          </CardTitle>
+                          <Badge
+                            variant="secondary"
+                            className="self-start sm:self-auto"
+                          >
+                            {step.duration}
+                          </Badge>
                         </div>
-                        <CardDescription className="text-base">{step.description}</CardDescription>
+                        <CardDescription className="text-sm sm:text-base">
+                          {step.description}
+                        </CardDescription>
                       </div>
                     </div>
-                    <div className="text-4xl font-bold text-accent/20">{index + 1}</div>
+                    <div className="text-3xl sm:text-4xl font-bold text-accent/20 self-end sm:self-start">
+                      {index + 1}
+                    </div>
                   </div>
                 </CardHeader>
                 <CardContent>
@@ -141,12 +173,17 @@ export function ProcessTimeline() {
                         Key Deliverables
                       </h4>
                       <ul className="space-y-2">
-                        {step.deliverables.map((deliverable, deliverableIndex) => (
-                          <li key={deliverableIndex} className="flex items-start text-sm">
-                            <div className="mr-2 mt-1.5 h-1.5 w-1.5 rounded-full bg-accent flex-shrink-0" />
-                            {deliverable}
-                          </li>
-                        ))}
+                        {step.deliverables.map(
+                          (deliverable, deliverableIndex) => (
+                            <li
+                              key={deliverableIndex}
+                              className="flex items-start text-sm"
+                            >
+                              <div className="mr-2 mt-1.5 h-1.5 w-1.5 rounded-full bg-accent flex-shrink-0" />
+                              {deliverable}
+                            </li>
+                          )
+                        )}
                       </ul>
                     </div>
 
@@ -158,7 +195,10 @@ export function ProcessTimeline() {
                       </h4>
                       <ul className="space-y-2">
                         {step.activities.map((activity, activityIndex) => (
-                          <li key={activityIndex} className="flex items-start text-sm">
+                          <li
+                            key={activityIndex}
+                            className="flex items-start text-sm"
+                          >
                             <div className="mr-2 mt-1.5 h-1.5 w-1.5 rounded-full bg-muted-foreground flex-shrink-0" />
                             {activity}
                           </li>
@@ -183,5 +223,5 @@ export function ProcessTimeline() {
         </div>
       </div>
     </section>
-  )
+  );
 }

@@ -51,8 +51,8 @@ export function Footer() {
         ))}
       </div>
 
-      <div className="container px-4 py-12 relative z-10">
-        <div className="grid gap-8 md:grid-cols-4">
+      <div className="container px-4 py-8 sm:py-12 relative z-10">
+        <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-4">
           {/* Brand */}
           <motion.div
             className="space-y-4"
@@ -70,7 +70,7 @@ export function Footer() {
                 alt="Wrightech Solutions"
                 width={180}
                 height={45}
-                className="h-auto w-auto max-h-10"
+                className="h-auto w-auto max-h-8 sm:max-h-10"
               />
             </motion.div>
             <p className="text-sm text-muted-foreground">

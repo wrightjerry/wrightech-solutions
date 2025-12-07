@@ -54,7 +54,7 @@ export function Testimonials() {
           </p>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-6 sm:grid-cols-1 md:grid-cols-2">
           {testimonials.map((testimonial, index) => (
             <Card
               key={index}

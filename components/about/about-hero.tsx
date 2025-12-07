@@ -45,7 +45,7 @@ export function AboutHero() {
           </motion.div>
 
           <motion.h1
-            className="mb-6 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl bg-gradient-to-r from-foreground via-primary to-accent bg-clip-text text-transparent"
+            className="mb-4 sm:mb-6 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl lg:text-6xl bg-gradient-to-r from-foreground via-primary to-accent bg-clip-text text-transparent px-4"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
@@ -54,7 +54,7 @@ export function AboutHero() {
           </motion.h1>
 
           <motion.p
-            className="mb-8 text-xl text-muted-foreground sm:text-2xl"
+            className="mb-6 sm:mb-8 text-lg text-muted-foreground sm:text-xl md:text-2xl px-4"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}

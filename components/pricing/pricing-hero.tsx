@@ -46,7 +46,7 @@ export function PricingHero() {
           </motion.div>
 
           <motion.h1
-            className="mb-8 text-5xl font-bold tracking-tight sm:text-6xl lg:text-7xl"
+            className="mb-6 sm:mb-8 text-3xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl px-4"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
@@ -56,7 +56,7 @@ export function PricingHero() {
           </motion.h1>
 
           <motion.p
-            className="mb-12 text-xl text-muted-foreground sm:text-2xl lg:text-3xl max-w-4xl mx-auto leading-relaxed"
+            className="mb-8 sm:mb-12 text-lg sm:text-xl md:text-2xl lg:text-3xl max-w-4xl mx-auto leading-relaxed px-4"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
@@ -67,7 +67,7 @@ export function PricingHero() {
           </motion.p>
 
           <motion.div
-            className="grid grid-cols-1 gap-8 sm:grid-cols-3 mt-16"
+            className="grid grid-cols-1 gap-6 sm:gap-8 sm:grid-cols-3 mt-12 sm:mt-16 px-4"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6 }}

@@ -87,7 +87,7 @@ export function TechStack() {
           </p>
         </motion.div>
 
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-3">
           {techCategories.map((category, index) => (
             <motion.div
               key={index}

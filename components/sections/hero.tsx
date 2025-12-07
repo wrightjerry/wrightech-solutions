@@ -117,7 +117,7 @@ export function Hero() {
           </motion.div>
 
           <motion.h1
-            className="mb-8 text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl"
+            className="mb-6 text-3xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
@@ -127,7 +127,7 @@ export function Hero() {
             <span className="gradient-primary bg-clip-text text-transparent animate-gradient">
               Drive Revenue Growth
             </span>
-            <span className="block text-2xl sm:text-3xl lg:text-4xl mt-4 text-muted-foreground">
+            <span className="block text-lg sm:text-2xl md:text-3xl lg:text-4xl mt-3 sm:mt-4 text-muted-foreground">
               Reduce Churn • Accelerate Onboarding • Maximize LTV
             </span>
           </motion.h1>
@@ -155,7 +155,7 @@ export function Hero() {
           </motion.p>
 
           <motion.div
-            className="mb-16 flex flex-col gap-4 sm:flex-row sm:justify-center sm:gap-6"
+            className="mb-12 sm:mb-16 flex flex-col gap-3 sm:gap-4 sm:flex-row sm:justify-center px-4 sm:px-0"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6 }}
@@ -163,10 +163,13 @@ export function Hero() {
             <Button
               asChild
               size="lg"
-              className="text-lg px-8 py-6 gradient-primary hover:shadow-premium-lg transition-all duration-300 animate-pulse-glow"
+              className="text-base sm:text-lg px-6 sm:px-8 py-5 sm:py-6 gradient-primary hover:shadow-premium-lg transition-all duration-300 animate-pulse-glow w-full sm:w-auto"
             >
               <Link href="/contact">
-                Schedule SaaS Strategy Session
+                <span className="hidden sm:inline">
+                  Schedule SaaS Strategy Session
+                </span>
+                <span className="sm:hidden">Start Strategy Session</span>
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
             </Button>
@@ -174,7 +177,7 @@ export function Hero() {
               asChild
               variant="outline"
               size="lg"
-              className="text-lg px-8 py-6 glass border-primary/30 hover:bg-primary/10 hover:border-primary/50 transition-all duration-300 bg-transparent"
+              className="text-base sm:text-lg px-6 sm:px-8 py-5 sm:py-6 glass border-primary/30 hover:bg-primary/10 hover:border-primary/50 transition-all duration-300 bg-transparent w-full sm:w-auto"
             >
               <Link href="/case-studies">View SaaS Case Studies</Link>
             </Button>
@@ -186,14 +189,14 @@ export function Hero() {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.8 }}
           >
-            <p className="mb-8 text-base text-muted-foreground font-medium">
+            <p className="mb-6 sm:mb-8 text-sm sm:text-base text-muted-foreground font-medium px-4">
               Trusted by scaling SaaS companies worldwide
             </p>
-            <div className="flex justify-center items-center gap-8 overflow-x-auto">
+            <div className="flex justify-center items-center gap-4 sm:gap-6 md:gap-8 overflow-x-auto px-4 pb-2 scrollbar-hide">
               {trustLogos.map((logo, index) => (
                 <motion.div
                   key={index}
-                  className="flex h-20 w-40 flex-shrink-0 items-center justify-center rounded-xl glass border-primary/10 hover:border-primary/30 transition-all duration-300 p-4"
+                  className="flex h-16 w-32 sm:h-20 sm:w-40 flex-shrink-0 items-center justify-center rounded-lg sm:rounded-xl glass border-primary/10 hover:border-primary/30 transition-all duration-300 p-3 sm:p-4"
                   whileHover={{ scale: 1.05, y: -2 }}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}

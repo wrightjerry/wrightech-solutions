@@ -1,18 +1,18 @@
-"use client"
+"use client";
 
-import { motion } from "framer-motion"
-import { useEffect, useState } from "react"
+import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 
 export function ProcessHero() {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
-      setMousePosition({ x: e.clientX, y: e.clientY })
-    }
-    window.addEventListener("mousemove", handleMouseMove)
-    return () => window.removeEventListener("mousemove", handleMouseMove)
-  }, [])
+      setMousePosition({ x: e.clientX, y: e.clientY });
+    };
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, []);
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-background to-muted/20 py-20 sm:py-32">
@@ -38,7 +38,7 @@ export function ProcessHero() {
       <div className="container px-4 relative">
         <div className="mx-auto max-w-4xl text-center">
           <motion.h1
-            className="mb-6 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl bg-gradient-to-r from-foreground via-primary to-accent bg-clip-text text-transparent"
+            className="mb-4 sm:mb-6 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl lg:text-6xl bg-gradient-to-r from-foreground via-primary to-accent bg-clip-text text-transparent px-4"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
@@ -47,17 +47,17 @@ export function ProcessHero() {
           </motion.h1>
 
           <motion.p
-            className="mb-8 text-xl text-muted-foreground sm:text-2xl"
+            className="mb-6 sm:mb-8 text-lg text-muted-foreground sm:text-xl md:text-2xl px-4"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            A structured, transparent approach that ensures successful delivery of AI chatbots, full-stack applications,
-            and automation systems.
+            A structured, transparent approach that ensures successful delivery
+            of AI chatbots, full-stack applications, and automation systems.
           </motion.p>
 
           <motion.div
-            className="grid grid-cols-1 gap-6 sm:grid-cols-3 mt-12"
+            className="grid grid-cols-1 gap-4 sm:gap-6 sm:grid-cols-3 mt-8 sm:mt-12 px-4"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
@@ -75,13 +75,17 @@ export function ProcessHero() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.6 + index * 0.1 }}
               >
-                <div className="text-3xl font-bold text-primary mb-2">{stat.value}</div>
-                <div className="text-sm text-muted-foreground">{stat.label}</div>
+                <div className="text-3xl font-bold text-primary mb-2">
+                  {stat.value}
+                </div>
+                <div className="text-sm text-muted-foreground">
+                  {stat.label}
+                </div>
               </motion.div>
             ))}
           </motion.div>
         </div>
       </div>
     </section>
-  )
+  );
 }

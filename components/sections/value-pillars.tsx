@@ -105,7 +105,7 @@ export function ValuePillars() {
           </p>
         </motion.div>
 
-        <div className="grid gap-6 md:grid-cols-3 lg:gap-8">
+        <div className="grid gap-6 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           {pillars.map((pillar, index) => (
             <motion.div
               key={index}
@@ -158,7 +158,7 @@ export function ValuePillars() {
                   <Button
                     asChild
                     variant="outline"
-                    className="w-full group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary transition-all duration-300 glass border-primary/20 text-sm py-4 bg-transparent sm:text-base sm:py-6"
+                    className="w-full group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary transition-all duration-300 glass border-primary/20 text-sm py-5 bg-transparent sm:text-base sm:py-6"
                   >
                     <Link href={pillar.href}>
                       <span className="flex items-center justify-center">

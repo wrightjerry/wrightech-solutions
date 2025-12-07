@@ -1,7 +1,5 @@
 import type { Metadata } from "next"
-import { CaseStudiesHero } from "@/components/case-studies/case-studies-hero"
-import { CaseStudiesFilter } from "@/components/case-studies/case-studies-filter"
-import { CaseStudiesGrid } from "@/components/case-studies/case-studies-grid"
+import { CaseStudiesPage } from "@/components/case-studies/case-studies-page"
 
 export const metadata: Metadata = {
   title: "Case Studies | Real AI & Automation Results | WRIGHTECH SOLUTIONS",
@@ -10,16 +8,6 @@ export const metadata: Metadata = {
   keywords: ["Case Studies", "AI Results", "Automation ROI", "Client Success Stories", "Project Portfolio"],
 }
 
-export default function CaseStudiesPage() {
-  return (
-    <div className="flex flex-col">
-      <CaseStudiesHero />
-      <section className="py-20 sm:py-32">
-        <div className="container px-4">
-          <CaseStudiesFilter />
-          <CaseStudiesGrid />
-        </div>
-      </section>
-    </div>
-  )
+export default function Page() {
+  return <CaseStudiesPage />
 }

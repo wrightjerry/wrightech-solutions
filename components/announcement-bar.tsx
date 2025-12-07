@@ -1,20 +1,26 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { X, Sparkles } from "lucide-react"
+import { useState } from "react";
+import { X, Sparkles } from "lucide-react";
 
 export function AnnouncementBar() {
-  const [isVisible, setIsVisible] = useState(true)
+  const [isVisible, setIsVisible] = useState(true);
 
-  if (!isVisible) return null
+  if (!isVisible) return null;
 
   return (
-    <div className="bg-gradient-to-r from-blue-600 to-blue-700 text-white py-2 px-4 text-center text-sm relative">
-      <div className="flex items-center justify-center gap-2">
-        <Sparkles className="w-4 h-4" />
+    <div className="bg-gradient-to-r from-blue-600 to-blue-700 text-white py-2 px-4 text-center text-xs sm:text-sm relative">
+      <div className="flex flex-wrap items-center justify-center gap-1 sm:gap-2 pr-8">
+        <Sparkles className="w-3 h-3 sm:w-4 sm:h-4 flex-shrink-0" />
         <span className="font-medium">Limited Availability:</span>
-        <span>Accepting 3 new projects for Q4 2025</span>
-        <a href="/contact" className="underline hover:no-underline ml-2">
+        <span className="hidden sm:inline">
+          Accepting 3 new projects for Q4 2025
+        </span>
+        <span className="sm:hidden">3 slots for Q4 2025</span>
+        <a
+          href="/contact"
+          className="underline hover:no-underline ml-1 sm:ml-2 whitespace-nowrap"
+        >
           Apply now →
         </a>
       </div>
@@ -26,5 +32,5 @@ export function AnnouncementBar() {
         <X className="w-4 h-4" />
       </button>
     </div>
-  )
+  );
 }

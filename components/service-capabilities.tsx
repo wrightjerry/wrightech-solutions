@@ -54,7 +54,7 @@ export function ServiceCapabilities({ title, capabilities }: ServiceCapabilities
           </p>
         </motion.div>
 
-        <div className="grid gap-8 md:grid-cols-2">
+        <div className="grid gap-6 sm:gap-8 md:grid-cols-2">
           {capabilities.map((capability, index) => (
             <motion.div
               key={index}

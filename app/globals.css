@@ -512,3 +512,25 @@
 .magnetic-button:active {
   transform: scale(0.95);
 }
+
+/* Hide scrollbar while maintaining scroll functionality */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Mobile-specific utility classes */
+@media (max-width: 640px) {
+  .mobile-text-balance {
+    text-wrap: balance;
+  }
+  
+  .mobile-overflow-x-safe {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}

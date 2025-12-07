@@ -74,7 +74,7 @@ export function Header() {
               alt="Wrightech Solutions"
               width={250}
               height={62}
-              className="h-auto w-auto max-h-12"
+              className="h-auto w-auto max-h-8 sm:max-h-10 md:max-h-12"
               priority
             />
           </Link>
