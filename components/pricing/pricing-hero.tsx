@@ -1,26 +1,36 @@
-"use client"
+"use client";
 
-import { Badge } from "@/components/ui/badge"
-import { DollarSign, Shield, Clock, CheckCircle } from "lucide-react"
-import { motion } from "framer-motion"
-import { useEffect, useState } from "react"
+import { Badge } from "@/components/ui/badge";
+import { DollarSign, Shield, Clock, CheckCircle } from "lucide-react";
+import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 
 const stats = [
-  { icon: CheckCircle, value: "100%", label: "Transparent Pricing", color: "text-green-600" },
+  {
+    icon: CheckCircle,
+    value: "100%",
+    label: "Transparent Pricing",
+    color: "text-green-600",
+  },
   { icon: Shield, value: "0", label: "Hidden Fees", color: "text-blue-600" },
-  { icon: Clock, value: "30", label: "Day Support Included", color: "text-purple-600" },
-]
+  {
+    icon: Clock,
+    value: "30",
+    label: "Day Support Included",
+    color: "text-purple-600",
+  },
+];
 
 export function PricingHero() {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
-      setMousePosition({ x: e.clientX, y: e.clientY })
-    }
-    window.addEventListener("mousemove", handleMouseMove)
-    return () => window.removeEventListener("mousemove", handleMouseMove)
-  }, [])
+      setMousePosition({ x: e.clientX, y: e.clientY });
+    };
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, []);
 
   return (
     <section className="relative overflow-hidden min-h-[80vh] flex items-center">
@@ -38,7 +48,11 @@ export function PricingHero() {
 
       <div className="container relative z-10 px-4">
         <div className="mx-auto max-w-5xl text-center">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+          >
             <Badge className="mb-8 px-6 py-3 text-sm glass border-primary/20 bg-primary/10 text-primary animate-pulse-glow">
               <DollarSign className="mr-2 h-4 w-4" />
               Transparent Pricing • No Surprises
@@ -51,7 +65,9 @@ export function PricingHero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <span className="gradient-primary bg-clip-text text-transparent">Transparent,</span>
+            <span className="gradient-primary bg-clip-text text-transparent">
+              Transparent,
+            </span>
             <span className="block">Value-Driven Pricing</span>
           </motion.h1>
 
@@ -62,8 +78,9 @@ export function PricingHero() {
             transition={{ duration: 0.8, delay: 0.4 }}
           >
             Choose the package that fits your needs, or get a{" "}
-            <span className="text-primary font-semibold">custom proposal</span> for complex projects. All packages
-            include discovery, development, testing, and deployment.
+            <span className="text-primary font-semibold">custom proposal</span>{" "}
+            for complex projects. All packages include discovery, development,
+            testing, and deployment.
           </motion.p>
 
           <motion.div
@@ -88,8 +105,12 @@ export function PricingHero() {
                       className={`h-8 w-8 ${stat.color} group-hover:scale-110 transition-transform duration-300`}
                     />
                   </div>
-                  <div className="text-4xl font-bold text-primary mb-2">{stat.value}</div>
-                  <div className="text-base text-muted-foreground font-medium">{stat.label}</div>
+                  <div className="text-4xl font-bold text-primary mb-2">
+                    {stat.value}
+                  </div>
+                  <div className="text-base text-muted-foreground font-medium">
+                    {stat.label}
+                  </div>
                 </div>
               </motion.div>
             ))}
@@ -97,5 +118,5 @@ export function PricingHero() {
         </div>
       </div>
     </section>
-  )
+  );
 }

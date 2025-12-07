@@ -7,6 +7,12 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Menu } from "lucide-react";
 import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import {
   NavigationMenu,
   NavigationMenuContent,
   NavigationMenuItem,
@@ -59,7 +65,7 @@ export function Header() {
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
     >
-      <div className="container flex h-16 items-center justify-between">
+      <div className="container flex h-14 sm:h-16 items-center justify-between px-4 sm:px-6">
         <motion.div
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
@@ -67,21 +73,21 @@ export function Header() {
         >
           <Link
             href="/"
-            className="flex items-center gap-2 rounded-lg px-3 py-2 text-primary transition-colors hover:text-primary/80"
+            className="flex items-center gap-2 rounded-lg px-2 sm:px-3 py-2 text-primary transition-colors hover:text-primary/80"
           >
             <Image
               src="/wrightech.png"
               alt="Wrightech Solutions"
               width={250}
               height={62}
-              className="h-auto w-auto max-h-8 sm:max-h-10 md:max-h-12"
+              className="h-auto w-auto max-h-7 sm:max-h-8 md:max-h-10 lg:max-h-12"
               priority
             />
           </Link>
         </motion.div>
 
         {/* Desktop Navigation */}
-        <NavigationMenu className="hidden md:flex">
+        <NavigationMenu className="hidden lg:flex">
           <NavigationMenuList>
             <NavigationMenuItem>
               <NavigationMenuTrigger className="hover-lift">
@@ -145,111 +151,97 @@ export function Header() {
           </NavigationMenuList>
         </NavigationMenu>
 
-        <div className="flex items-center space-x-4">
+        <div className="flex items-center space-x-2 sm:space-x-4">
           <motion.div
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            transition={{ duration: 0.2 }}
+            className="hidden sm:block"
           >
             <Button
               asChild
-              className="hidden md:inline-flex magnetic-button gradient-primary animate-pulse-glow"
+              size="sm"
+              className="gradient-primary text-xs sm:text-sm px-3 sm:px-4 py-2"
             >
-              <Link href="/contact">Book a Discovery Call</Link>
+              <Link href="/contact">
+                <span className="hidden md:inline">Book a Discovery Call</span>
+                <span className="md:hidden">Contact</span>
+              </Link>
             </Button>
           </motion.div>
 
-          {/* Mobile Navigation */}
+          {/* Mobile Menu */}
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
-            <SheetTrigger asChild>
-              <motion.div
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
-                transition={{ duration: 0.2 }}
+            <SheetTrigger asChild className="lg:hidden">
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-9 w-9 sm:h-10 sm:w-10"
               >
-                <Button variant="ghost" size="icon" className="md:hidden">
-                  <Menu className="h-5 w-5" />
-                  <span className="sr-only">Toggle menu</span>
-                </Button>
-              </motion.div>
+                <Menu className="h-5 w-5 sm:h-6 sm:w-6" />
+                <span className="sr-only">Toggle menu</span>
+              </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[300px] sm:w-[400px]">
-              <AnimatePresence>
-                <motion.nav
-                  className="flex flex-col space-y-4"
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: 20 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <Link
-                    href="/"
-                    className="font-heading text-lg font-bold"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    <Image
-                      src="/wrightech.png"
-                      alt="Wrightech Solutions"
-                      width={220}
-                      height={55}
-                      className="h-auto w-auto max-h-11"
-                    />
-                  </Link>
-                  <div className="space-y-2">
-                    <div className="font-medium">Services</div>
-                    {services.map((service) => (
+            <SheetContent side="right" className="w-full sm:w-80 px-0 pt-10">
+              <div className="flex h-full flex-col">
+                <div className="flex-1 overflow-y-auto px-4 sm:px-6">
+                  <nav className="flex flex-col gap-3">
+                    <Accordion type="single" collapsible className="w-full">
+                      <AccordionItem value="services" className="border-b-0">
+                        <AccordionTrigger className="px-3 py-2 text-sm font-medium sm:px-4 sm:py-3 sm:text-base hover:no-underline hover:bg-accent rounded-lg">
+                          Services
+                        </AccordionTrigger>
+                        <AccordionContent className="pt-2">
+                          <div className="space-y-2">
+                            {services.map((service) => (
+                              <Link
+                                key={service.href}
+                                href={service.href}
+                                onClick={() => setIsOpen(false)}
+                                className="block rounded-lg px-3 py-2 pl-8 sm:px-4 sm:py-3 text-sm transition-colors hover:bg-accent sm:text-base"
+                              >
+                                <div className="font-medium">
+                                  {service.title}
+                                </div>
+                                <p className="text-muted-foreground line-clamp-2 text-xs sm:text-sm">
+                                  {service.description}
+                                </p>
+                              </Link>
+                            ))}
+                          </div>
+                        </AccordionContent>
+                      </AccordionItem>
+                    </Accordion>
+
+                    {[
+                      { href: "/case-studies", label: "Case Studies" },
+                      { href: "/process", label: "Process" },
+                      { href: "/tech-stack", label: "Tech Stack" },
+                      { href: "/pricing", label: "Pricing" },
+                      { href: "/about", label: "About" },
+                    ].map((item) => (
                       <Link
-                        key={service.title}
-                        href={service.href}
-                        className="block pl-4 text-sm text-muted-foreground hover:text-foreground"
+                        key={item.href}
+                        href={item.href}
                         onClick={() => setIsOpen(false)}
+                        className="block rounded-lg px-3 py-2 text-sm font-medium sm:px-4 sm:py-3 sm:text-base transition-colors hover:bg-accent"
                       >
-                        {service.title}
+                        {item.label}
                       </Link>
                     ))}
-                  </div>
-                  <Link
-                    href="/case-studies"
-                    className="text-sm hover:text-accent"
-                    onClick={() => setIsOpen(false)}
+                  </nav>
+                </div>
+
+                <div className="mt-auto border-t p-4 sm:p-6">
+                  <Button
+                    asChild
+                    className="w-full gradient-primary py-5 text-sm sm:py-6 sm:text-base"
                   >
-                    Case Studies
-                  </Link>
-                  <Link
-                    href="/process"
-                    className="text-sm hover:text-accent"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    Process
-                  </Link>
-                  <Link
-                    href="/tech-stack"
-                    className="text-sm hover:text-accent"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    Tech Stack
-                  </Link>
-                  <Link
-                    href="/pricing"
-                    className="text-sm hover:text-accent"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    Pricing
-                  </Link>
-                  <Link
-                    href="/about"
-                    className="text-sm hover:text-accent"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    About
-                  </Link>
-                  <Button asChild className="mt-4">
                     <Link href="/contact" onClick={() => setIsOpen(false)}>
-                      Book a Discovery Call
+                      Get Started
                     </Link>
                   </Button>
-                </motion.nav>
-              </AnimatePresence>
+                </div>
+              </div>
             </SheetContent>
           </Sheet>
         </div>

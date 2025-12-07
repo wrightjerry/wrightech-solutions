@@ -33,7 +33,7 @@ export function Footer() {
         {[...Array(8)].map((_, i) => (
           <motion.div
             key={i}
-            className="absolute w-1 h-1 bg-primary/10 rounded-full"
+            className="absolute w-1 h-1 bg-primary/10 rounded-full hidden sm:block"
             style={{
               left: `${10 + i * 12}%`,
               top: `${20 + (i % 3) * 30}%`,
@@ -51,11 +51,11 @@ export function Footer() {
         ))}
       </div>
 
-      <div className="container px-4 py-8 sm:py-12 relative z-10">
-        <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-4">
+      <div className="container px-4 sm:px-6 py-8 sm:py-12 lg:py-16 relative z-10">
+        <div className="grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <motion.div
-            className="space-y-4"
+            className="space-y-4 text-center sm:text-left"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
@@ -64,6 +64,7 @@ export function Footer() {
             <motion.div
               whileHover={{ scale: 1.05 }}
               transition={{ duration: 0.2 }}
+              className="flex justify-center sm:justify-start"
             >
               <Image
                 src="/wrightech.png"
@@ -73,10 +74,10 @@ export function Footer() {
                 className="h-auto w-auto max-h-8 sm:max-h-10"
               />
             </motion.div>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-xs sm:text-sm text-muted-foreground max-w-xs mx-auto sm:mx-0">
               AI Chatbots, Full-Stack Apps & Automation Systems That Drive ROI
             </p>
-            <div className="flex space-x-4">
+            <div className="flex space-x-3 sm:space-x-4 justify-center sm:justify-start">
               {[
                 {
                   icon: Linkedin,
@@ -116,10 +117,10 @@ export function Footer() {
                     variant="ghost"
                     size="icon"
                     asChild
-                    className={`transition-all duration-300 ${social.color}`}
+                    className={`transition-all duration-300 ${social.color} h-8 w-8 sm:h-9 sm:w-9`}
                   >
                     <Link href={social.href} aria-label={social.label}>
-                      <social.icon className="h-4 w-4" />
+                      <social.icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                     </Link>
                   </Button>
                 </motion.div>
@@ -129,189 +130,146 @@ export function Footer() {
 
           {/* Services */}
           <motion.div
-            className="space-y-4"
+            className="space-y-3 sm:space-y-4 text-center sm:text-left"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
             viewport={{ once: true }}
           >
-            <h3 className="font-heading text-sm font-semibold">Services</h3>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <Link
-                  href="/services/ai-chatbots"
-                  className="text-muted-foreground hover:text-foreground"
-                >
-                  AI Chatbots
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/full-stack"
-                  className="text-muted-foreground hover:text-foreground"
-                >
-                  Full-Stack Development
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/automation"
-                  className="text-muted-foreground hover:text-foreground"
-                >
-                  AI Automation
-                </Link>
-              </li>
+            <h3 className="font-heading text-xs sm:text-sm font-semibold">
+              Services
+            </h3>
+            <ul className="space-y-1.5 sm:space-y-2 text-xs sm:text-sm">
+              {[
+                {
+                  href: "/services/saas-platform",
+                  label: "SaaS Platform Development",
+                },
+                {
+                  href: "/services/customer-success",
+                  label: "Customer Success Automation",
+                },
+                { href: "/services/integrations", label: "SaaS Integrations" },
+              ].map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="text-muted-foreground hover:text-foreground transition-colors inline-block"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </motion.div>
 
           {/* Company */}
           <motion.div
-            className="space-y-4"
+            className="space-y-3 sm:space-y-4 text-center sm:text-left"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
             viewport={{ once: true }}
           >
-            <h3 className="font-heading text-sm font-semibold">Company</h3>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <Link
-                  href="/about"
-                  className="text-muted-foreground hover:text-foreground"
-                >
-                  About
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/case-studies"
-                  className="text-muted-foreground hover:text-foreground"
-                >
-                  Case Studies
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/process"
-                  className="text-muted-foreground hover:text-foreground"
-                >
-                  Process
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/tech-stack"
-                  className="text-muted-foreground hover:text-foreground"
-                >
-                  Tech Stack
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/pricing"
-                  className="text-muted-foreground hover:text-foreground"
-                >
-                  Pricing
-                </Link>
-              </li>
+            <h3 className="font-heading text-xs sm:text-sm font-semibold">
+              Company
+            </h3>
+            <ul className="space-y-1.5 sm:space-y-2 text-xs sm:text-sm">
+              {[
+                { href: "/about", label: "About" },
+                { href: "/case-studies", label: "Case Studies" },
+                { href: "/process", label: "Process" },
+                { href: "/tech-stack", label: "Tech Stack" },
+                { href: "/pricing", label: "Pricing" },
+              ].map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="text-muted-foreground hover:text-foreground transition-colors inline-block"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </motion.div>
 
           {/* Newsletter */}
           <motion.div
-            className="space-y-4"
+            className="space-y-3 sm:space-y-4 text-center sm:text-left"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
             viewport={{ once: true }}
           >
-            <h3 className="font-heading text-sm font-semibold flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-primary" />
+            <h3 className="font-heading text-xs sm:text-sm font-semibold">
               Stay Updated
             </h3>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-xs sm:text-sm text-muted-foreground max-w-xs mx-auto sm:mx-0">
               Get the latest insights on AI and automation.
             </p>
-
-            {isSubscribed ? (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="p-3 bg-primary/10 border border-primary/20 rounded-md text-center"
-              >
-                <p className="text-sm text-primary font-medium">
-                  ✨ Thanks for subscribing!
-                </p>
-              </motion.div>
-            ) : (
-              <form
-                onSubmit={handleNewsletterSubmit}
-                className="flex space-x-2"
-              >
+            {!isSubscribed ? (
+              <form onSubmit={handleNewsletterSubmit} className="space-y-2">
                 <Input
                   type="email"
-                  placeholder="Enter your email"
-                  className="flex-1 transition-all duration-300 focus:ring-2 focus:ring-primary/20 focus:border-primary/50"
+                  placeholder="your@email.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
+                  className="w-full text-xs sm:text-sm h-9 sm:h-10"
                 />
                 <Button
                   type="submit"
-                  size="sm"
                   disabled={isLoading}
-                  className="relative overflow-hidden group"
+                  className="w-full gradient-primary text-xs sm:text-sm h-9 sm:h-10"
                 >
                   {isLoading ? (
-                    <motion.div
-                      className="w-4 h-4 border-2 border-white border-t-transparent rounded-full"
-                      animate={{ rotate: 360 }}
-                      transition={{
-                        duration: 1,
-                        repeat: Number.POSITIVE_INFINITY,
-                        ease: "linear",
-                      }}
-                    />
+                    "Subscribing..."
                   ) : (
-                    <Send className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
+                    <>
+                      <Sparkles className="mr-1.5 sm:mr-2 h-3 w-3 sm:h-4 sm:w-4" />
+                      Subscribe
+                    </>
                   )}
                 </Button>
               </form>
+            ) : (
+              <div className="glass-card p-3 sm:p-4 rounded-lg text-center">
+                <p className="text-xs sm:text-sm text-primary font-medium flex items-center justify-center gap-2">
+                  <Send className="h-3 w-3 sm:h-4 sm:w-4" />
+                  Thanks for subscribing!
+                </p>
+              </div>
             )}
           </motion.div>
         </div>
 
         <motion.div
-          className="mt-8 border-t pt-8 flex flex-col sm:flex-row justify-between items-center"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          className="mt-8 sm:mt-12 pt-6 sm:pt-8 border-t text-center"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.4 }}
           viewport={{ once: true }}
         >
-          <p className="text-sm text-muted-foreground">
-            © 2025 WRIGHTECH SOLUTIONS. All rights reserved.
-          </p>
-          <div className="flex space-x-4 mt-4 sm:mt-0">
-            {[
-              { href: "/legal/privacy", label: "Privacy Policy" },
-              { href: "/legal/terms", label: "Terms of Service" },
-            ].map((link, index) => (
-              <motion.div
-                key={link.href}
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.4, delay: 0.5 + index * 0.1 }}
-                viewport={{ once: true }}
-                whileHover={{ y: -2 }}
+          <div className="flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-4 text-xs sm:text-sm text-muted-foreground">
+            <p className="order-2 sm:order-1">
+              © {new Date().getFullYear()} Wrightech Solutions. All rights
+              reserved.
+            </p>
+            <div className="flex flex-wrap justify-center gap-3 sm:gap-4 md:gap-6 order-1 sm:order-2">
+              <Link
+                href="/legal/privacy"
+                className="hover:text-foreground transition-colors"
               >
-                <Link
-                  href={link.href}
-                  className="text-sm text-muted-foreground hover:text-primary transition-colors duration-300"
-                >
-                  {link.label}
-                </Link>
-              </motion.div>
-            ))}
+                Privacy Policy
+              </Link>
+              <Link
+                href="/legal/terms"
+                className="hover:text-foreground transition-colors"
+              >
+                Terms of Service
+              </Link>
+            </div>
           </div>
         </motion.div>
       </div>

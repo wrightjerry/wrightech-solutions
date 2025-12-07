@@ -75,7 +75,7 @@ export function Hero() {
       {floatingElements.map((element, index) => (
         <motion.div
           key={index}
-          className="absolute opacity-10"
+          className="absolute opacity-10 hidden sm:block"
           style={{ left: element.x, top: element.y }}
           animate={{
             y: [0, -20, 0],
@@ -88,52 +88,58 @@ export function Hero() {
             ease: "easeInOut",
           }}
         >
-          <element.icon className="h-16 w-16 text-primary" />
+          <element.icon className="h-12 w-12 sm:h-16 sm:w-16 text-primary" />
         </motion.div>
       ))}
 
       {/* Interactive cursor glow */}
       <div
-        className="pointer-events-none fixed inset-0 z-30 transition duration-300"
+        className="pointer-events-none fixed inset-0 z-30 transition duration-300 hidden md:block"
         style={{
           background: `radial-gradient(600px at ${mousePosition.x}px ${mousePosition.y}px, rgba(21,128,61,0.05), transparent 80%)`,
         }}
       />
 
-      <div className="container relative z-10">
+      <div className="container relative z-10 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-5xl text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
+            className="flex justify-center"
           >
             <Badge
               variant="secondary"
-              className="mb-8 px-6 py-3 text-sm glass border-primary/20"
+              className="mb-6 sm:mb-8 px-3 py-2 sm:px-6 sm:py-3 text-xs sm:text-sm glass border-primary/20 inline-flex items-center justify-center text-center max-w-full"
             >
-              <CheckCircle className="mr-2 h-4 w-4 text-primary" />
-              Available for New SaaS Projects • Enterprise-Grade Solutions
+              <CheckCircle className="mr-1.5 sm:mr-2 h-3 w-3 sm:h-4 sm:w-4 text-primary flex-shrink-0" />
+              <span className="hidden sm:inline">
+                Available for New SaaS Projects • Enterprise-Grade Solutions
+              </span>
+              <span className="sm:hidden text-center">
+                Available for New Projects
+              </span>
             </Badge>
           </motion.div>
 
           <motion.h1
-            className="mb-6 text-3xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl"
+            className="mb-4 sm:mb-6 text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight px-4"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
             <span className="block">SaaS Solutions That</span>
             <span className="block">Scale & Convert</span>
-            <span className="gradient-primary bg-clip-text text-transparent animate-gradient">
+            <span className="block gradient-primary bg-clip-text text-transparent animate-gradient">
               Drive Revenue Growth
             </span>
-            <span className="block text-lg sm:text-2xl md:text-3xl lg:text-4xl mt-3 sm:mt-4 text-muted-foreground">
+            <span className="block text-base sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl mt-2 sm:mt-3 md:mt-4 text-muted-foreground">
               Reduce Churn • Accelerate Onboarding • Maximize LTV
             </span>
           </motion.h1>
 
           <motion.p
-            className="mb-12 text-lg text-muted-foreground sm:text-xl lg:text-2xl max-w-4xl mx-auto leading-relaxed"
+            className="mb-8 sm:mb-12 text-base sm:text-lg md:text-xl lg:text-2xl text-muted-foreground max-w-4xl mx-auto leading-relaxed px-4"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
@@ -155,7 +161,7 @@ export function Hero() {
           </motion.p>
 
           <motion.div
-            className="mb-12 sm:mb-16 flex flex-col gap-3 sm:gap-4 sm:flex-row sm:justify-center px-4 sm:px-0"
+            className="mb-8 sm:mb-12 md:mb-16 flex flex-col gap-3 sm:gap-4 sm:flex-row sm:justify-center px-4"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6 }}
@@ -163,40 +169,40 @@ export function Hero() {
             <Button
               asChild
               size="lg"
-              className="text-base sm:text-lg px-6 sm:px-8 py-5 sm:py-6 gradient-primary hover:shadow-premium-lg transition-all duration-300 animate-pulse-glow w-full sm:w-auto"
+              className="text-sm sm:text-base md:text-lg px-6 sm:px-8 py-5 sm:py-6 gradient-primary hover:shadow-premium-lg transition-all duration-300 animate-pulse-glow w-full sm:w-auto"
             >
               <Link href="/contact">
-                <span className="hidden sm:inline">
+                <span className="hidden lg:inline">
                   Schedule SaaS Strategy Session
                 </span>
-                <span className="sm:hidden">Start Strategy Session</span>
-                <ArrowRight className="ml-2 h-5 w-5" />
+                <span className="lg:hidden">Start Strategy Session</span>
+                <ArrowRight className="ml-2 h-4 w-4 sm:h-5 sm:w-5" />
               </Link>
             </Button>
             <Button
               asChild
               variant="outline"
               size="lg"
-              className="text-base sm:text-lg px-6 sm:px-8 py-5 sm:py-6 glass border-primary/30 hover:bg-primary/10 hover:border-primary/50 transition-all duration-300 bg-transparent w-full sm:w-auto"
+              className="text-sm sm:text-base md:text-lg px-6 sm:px-8 py-5 sm:py-6 glass border-primary/30 hover:bg-primary/10 hover:border-primary/50 transition-all duration-300 bg-transparent w-full sm:w-auto"
             >
               <Link href="/case-studies">View SaaS Case Studies</Link>
             </Button>
           </motion.div>
 
           <motion.div
-            className="mb-16"
+            className="mb-12 sm:mb-16"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.8 }}
           >
-            <p className="mb-6 sm:mb-8 text-sm sm:text-base text-muted-foreground font-medium px-4">
+            <p className="mb-4 sm:mb-6 md:mb-8 text-xs sm:text-sm md:text-base text-muted-foreground font-medium px-4">
               Trusted by scaling SaaS companies worldwide
             </p>
-            <div className="flex justify-center items-center gap-4 sm:gap-6 md:gap-8 overflow-x-auto px-4 pb-2 scrollbar-hide">
+            <div className="flex justify-center items-center gap-3 sm:gap-4 md:gap-6 lg:gap-8 overflow-x-auto px-4 pb-2 scrollbar-hide snap-x snap-mandatory">
               {trustLogos.map((logo, index) => (
                 <motion.div
                   key={index}
-                  className="flex h-16 w-32 sm:h-20 sm:w-40 flex-shrink-0 items-center justify-center rounded-lg sm:rounded-xl glass border-primary/10 hover:border-primary/30 transition-all duration-300 p-3 sm:p-4"
+                  className="flex h-14 w-28 sm:h-16 sm:w-32 md:h-20 md:w-40 flex-shrink-0 items-center justify-center rounded-lg sm:rounded-xl glass border-primary/10 hover:border-primary/30 transition-all duration-300 p-2 sm:p-3 md:p-4 snap-center"
                   whileHover={{ scale: 1.05, y: -2 }}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -215,7 +221,7 @@ export function Hero() {
           </motion.div>
 
           <motion.div
-            className="grid grid-cols-1 gap-8 sm:grid-cols-3"
+            className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 md:gap-8 px-4"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 1 }}
@@ -223,23 +229,23 @@ export function Hero() {
             {stats.map((stat, index) => (
               <motion.div
                 key={index}
-                className="group relative overflow-hidden rounded-3xl glass p-8 hover:shadow-premium transition-all duration-500"
+                className="group relative overflow-hidden rounded-2xl sm:rounded-3xl glass p-6 sm:p-8 hover:shadow-premium transition-all duration-500"
                 whileHover={{ scale: 1.02, y: -4 }}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 1.1 + index * 0.1 }}
               >
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                <div className="relative z-10 flex flex-col items-center space-y-4">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 group-hover:bg-primary/20 transition-colors duration-300">
+                <div className="relative z-10 flex flex-col items-center space-y-3 sm:space-y-4">
+                  <div className="flex h-12 w-12 sm:h-14 sm:w-14 md:h-16 md:w-16 items-center justify-center rounded-xl sm:rounded-2xl bg-primary/10 group-hover:bg-primary/20 transition-colors duration-300">
                     <stat.icon
-                      className={`h-8 w-8 ${stat.color} group-hover:scale-110 transition-transform duration-300`}
+                      className={`h-6 w-6 sm:h-7 sm:w-7 md:h-8 md:w-8 ${stat.color} group-hover:scale-110 transition-transform duration-300`}
                     />
                   </div>
-                  <div className="text-4xl font-bold text-primary">
+                  <div className="text-3xl sm:text-4xl font-bold text-primary">
                     {stat.value}
                   </div>
-                  <div className="text-base text-muted-foreground font-medium text-center">
+                  <div className="text-sm sm:text-base text-muted-foreground font-medium text-center">
                     {stat.label}
                   </div>
                 </div>

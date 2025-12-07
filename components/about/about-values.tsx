@@ -1,5 +1,11 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Target, Users, Shield, Lightbulb } from "lucide-react"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Target, Users, Shield, Lightbulb } from "lucide-react";
 
 const values = [
   {
@@ -26,14 +32,16 @@ const values = [
     description:
       "I leverage cutting-edge technology, but only when it serves a clear business purpose. Innovation for innovation's sake doesn't drive results.",
   },
-]
+];
 
 export function AboutValues() {
   return (
     <section className="py-20 sm:py-32">
       <div className="container px-4">
         <div className="mx-auto max-w-2xl text-center mb-16">
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl mb-4">My Values</h2>
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl mb-4">
+            My Values
+          </h2>
           <p className="text-lg text-muted-foreground">
             The principles that guide every project and client relationship
           </p>
@@ -49,12 +57,14 @@ export function AboutValues() {
                 <CardTitle className="text-xl">{value.title}</CardTitle>
               </CardHeader>
               <CardContent>
-                <CardDescription className="text-base leading-relaxed">{value.description}</CardDescription>
+                <CardDescription className="text-base leading-relaxed">
+                  {value.description}
+                </CardDescription>
               </CardContent>
             </Card>
           ))}
         </div>
       </div>
     </section>
-  )
+  );
 }
