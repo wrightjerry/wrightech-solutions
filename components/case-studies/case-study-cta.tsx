@@ -4,7 +4,7 @@ import { ArrowRight, Calendar } from "lucide-react";
 
 export function CaseStudyCTA() {
   return (
-    <section className="py-20 sm:py-32 bg-primary text-primary-foreground">
+    <section className="py-12 sm:py-16 bg-primary text-primary-foreground">
       <div className="container px-4">
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl mb-6">

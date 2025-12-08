@@ -1,25 +1,31 @@
-import { Card, CardContent } from "@/components/ui/card"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { Star, Quote } from "lucide-react"
+import { Card, CardContent } from "@/components/ui/card";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Star, Quote } from "lucide-react";
 
 interface CaseStudyTestimonialProps {
   testimonial: {
-    content: string
-    author: string
-    role: string
-    company: string
-    avatar?: string
-  }
+    content: string;
+    author: string;
+    role: string;
+    company: string;
+    avatar?: string;
+  };
 }
 
-export function CaseStudyTestimonial({ testimonial }: CaseStudyTestimonialProps) {
+export function CaseStudyTestimonial({
+  testimonial,
+}: CaseStudyTestimonialProps) {
   return (
-    <section className="py-20 sm:py-32">
+    <section className="py-12 sm:py-16">
       <div className="container px-4">
         <div className="mx-auto max-w-4xl">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl mb-4">Client Testimonial</h2>
-            <p className="text-lg text-muted-foreground">What our client had to say about the project</p>
+            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl mb-4">
+              Client Testimonial
+            </h2>
+            <p className="text-lg text-muted-foreground">
+              What our client had to say about the project
+            </p>
           </div>
 
           <Card className="relative p-8">
@@ -42,7 +48,10 @@ export function CaseStudyTestimonial({ testimonial }: CaseStudyTestimonialProps)
               {/* Author */}
               <div className="flex items-center justify-center space-x-4">
                 <Avatar className="h-16 w-16">
-                  <AvatarImage src={testimonial.avatar || "/placeholder.svg"} alt={testimonial.author} />
+                  <AvatarImage
+                    src={testimonial.avatar || "/placeholder.svg"}
+                    alt={testimonial.author}
+                  />
                   <AvatarFallback className="text-lg">
                     {testimonial.author
                       .split(" ")
@@ -51,7 +60,9 @@ export function CaseStudyTestimonial({ testimonial }: CaseStudyTestimonialProps)
                   </AvatarFallback>
                 </Avatar>
                 <div className="text-center">
-                  <div className="font-semibold text-lg">{testimonial.author}</div>
+                  <div className="font-semibold text-lg">
+                    {testimonial.author}
+                  </div>
                   <div className="text-muted-foreground">
                     {testimonial.role} at {testimonial.company}
                   </div>
@@ -62,5 +73,5 @@ export function CaseStudyTestimonial({ testimonial }: CaseStudyTestimonialProps)
         </div>
       </div>
     </section>
-  )
+  );
 }

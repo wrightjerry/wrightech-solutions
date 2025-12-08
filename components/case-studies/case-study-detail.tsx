@@ -18,7 +18,7 @@ export function CaseStudyDetail({ caseStudy }: CaseStudyDetailProps) {
   return (
     <div>
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-background to-muted/20 py-20 sm:py-32">
+      <section className="relative overflow-hidden bg-gradient-to-b from-background to-muted/20 py-12 sm:py-16">
         <div className="container px-4">
           <div className="mx-auto max-w-4xl">
             {/* Breadcrumb */}
@@ -99,7 +99,7 @@ export function CaseStudyDetail({ caseStudy }: CaseStudyDetailProps) {
       </section>
 
       {/* Content Section - Problem/Approach/Solution */}
-      <section className="py-20 sm:py-32">
+      <section className="py-12 sm:py-16">
         <div className="container px-4">
           <div className="mx-auto max-w-4xl space-y-12">
             {/* Problem */}

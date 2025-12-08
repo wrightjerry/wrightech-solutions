@@ -5,28 +5,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import {
-  FileText,
-  TrendingUp,
-  Users,
-  Award,
-  Clock,
-  ArrowRight,
-} from "lucide-react";
+import { FileText, TrendingUp, Users, Clock, ArrowRight } from "lucide-react";
 
 const stats = [
   {
@@ -47,23 +26,6 @@ const stats = [
     label: "Industries Transformed",
     color: "text-purple-600",
   },
-];
-
-const industries = [
-  "All Industries",
-  "Finance/Forex",
-  "Business Consulting",
-  "Legal/Investigation Services",
-];
-
-const services = [
-  "All Services",
-  "AI Chatbots",
-  "Full-Stack Development",
-  "Automation",
-  "Multi-Agent Systems",
-  "AI Integration",
-  "Cloud Architecture",
 ];
 
 // Real case studies from completed projects
@@ -93,7 +55,7 @@ const caseStudies = [
       { metric: "Turnaround Time", value: "85% faster" },
       { metric: "Quality Score", value: "96%" },
     ],
-    images: ["/case-study-hqls.jpg"],
+    images: ["/case-study-hqls.png"],
   },
   {
     slug: "kefford-consulting-act-bot",
@@ -121,7 +83,7 @@ const caseStudies = [
       { metric: "Conversion Rate", value: "60%+" },
       { metric: "Time to Delivery", value: "10 min" },
     ],
-    images: ["/case-study-kefford.jpg"],
+    images: ["/case-study-kefford.png"],
   },
   {
     slug: "case-flow-investigator",
@@ -142,14 +104,12 @@ const caseStudies = [
       { metric: "Billable Hours", value: "+156%" },
       { metric: "Case Throughput", value: "+180%" },
     ],
-    images: ["/case-study-cfi.jpg"],
+    images: ["/case-study-cfi.png"],
   },
 ];
 
 export function CaseStudiesPage() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [selectedIndustry, setSelectedIndustry] = useState("All Industries");
-  const [selectedService, setSelectedService] = useState("All Services");
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
@@ -159,320 +119,138 @@ export function CaseStudiesPage() {
     return () => window.removeEventListener("mousemove", handleMouseMove);
   }, []);
 
-  // Filter case studies based on selected filters
-  const filteredCaseStudies = caseStudies.filter((study) => {
-    const industryMatch =
-      selectedIndustry === "All Industries" ||
-      study.industry === selectedIndustry;
-    const serviceMatch =
-      selectedService === "All Services" ||
-      study.services.includes(selectedService);
-    return industryMatch && serviceMatch;
-  });
-
   return (
-    <div className="flex flex-col">
+    <div className="min-h-screen bg-background font-sans selection:bg-primary/20">
       {/* Hero Section */}
-      <section className="relative overflow-hidden min-h-[80vh] flex items-center">
-        <div className="absolute inset-0 gradient-hero animate-gradient opacity-40" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_40%_30%,rgba(21,128,61,0.15),transparent_50%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_70%,rgba(132,204,22,0.1),transparent_50%)]" />
+      <section className="relative pt-6 pb-8 sm:pt-12 sm:pb-12 overflow-hidden">
+        <div className="absolute inset-0 -z-10">
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-primary/10 rounded-full blur-3xl opacity-50" />
+          <div className="absolute bottom-0 right-0 w-[800px] h-[600px] bg-accent/5 rounded-full blur-3xl opacity-30" />
+        </div>
 
         {/* Interactive cursor glow */}
         <div
-          className="pointer-events-none fixed inset-0 z-30 transition duration-300"
+          className="pointer-events-none fixed inset-0 z-30 transition duration-300 hidden md:block"
           style={{
             background: `radial-gradient(400px at ${mousePosition.x}px ${mousePosition.y}px, rgba(21,128,61,0.08), transparent 80%)`,
           }}
         />
 
-        <div className="container relative z-10 px-4">
-          <div className="mx-auto max-w-5xl text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
+        <div className="container px-4 mx-auto text-center max-w-4xl relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <Badge
+              variant="outline"
+              className="mb-6 px-4 py-1.5 text-sm border-primary/20 bg-primary/5 text-primary rounded-full"
             >
-              <Badge className="mb-8 px-6 py-3 text-sm glass border-primary/20 bg-primary/10 text-primary animate-pulse-glow">
-                <Award className="mr-2 h-4 w-4" />
-                Real Results • Proven Success
-              </Badge>
-            </motion.div>
+              Our Work
+            </Badge>
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-6">
+              Transforming Businesses with <br className="hidden sm:block" />
+              <span className="text-primary">Intelligent Solutions</span>
+            </h1>
+            <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+              Explore how we help companies reduce churn, automate workflows,
+              and scale revenue through custom AI and software development.
+            </p>
+          </motion.div>
 
-            <motion.h1
-              className="mb-6 sm:mb-8 text-3xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl px-4"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-            >
-              <span className="block">Real Results from</span>
-              <span className="gradient-primary bg-clip-text text-transparent">
-                AI & Automation
-              </span>
-              <span className="block">Projects</span>
-            </motion.h1>
-
-            <motion.p
-              className="mb-8 sm:mb-12 text-lg sm:text-xl md:text-2xl lg:text-3xl max-w-4xl mx-auto leading-relaxed px-4"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-            >
-              Explore detailed case studies showcasing{" "}
-              <span className="text-primary font-semibold">measurable ROI</span>
-              ,{" "}
-              <span className="text-primary font-semibold">
-                technical implementations
-              </span>
-              , and{" "}
-              <span className="text-primary font-semibold">
-                business impact
-              </span>{" "}
-              across industries.
-            </motion.p>
-
-            <motion.div
-              className="grid grid-cols-1 gap-8 sm:grid-cols-3 mt-16"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.6 }}
-            >
-              {stats.map((stat, index) => (
-                <motion.div
-                  key={index}
-                  className="group relative overflow-hidden rounded-3xl glass p-8 hover:shadow-premium transition-all duration-500"
-                  whileHover={{ scale: 1.02, y: -4 }}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.7 + index * 0.1 }}
-                >
-                  <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  <div className="relative z-10 text-center">
-                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 group-hover:bg-primary/20 transition-colors duration-300 mx-auto mb-4">
-                      <stat.icon
-                        className={`h-8 w-8 ${stat.color} group-hover:scale-110 transition-transform duration-300`}
-                      />
-                    </div>
-                    <div className="text-4xl font-bold text-primary mb-2">
-                      {stat.value}
-                    </div>
-                    <div className="text-base text-muted-foreground font-medium">
-                      {stat.label}
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </motion.div>
-          </div>
+          {/* Stats Row */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-8 max-w-3xl mx-auto"
+          >
+            {stats.map((stat, index) => (
+              <div
+                key={index}
+                className="flex flex-col items-center p-4 rounded-2xl bg-background/50 border border-border/50 backdrop-blur-sm"
+              >
+                <div className="text-3xl font-bold text-primary mb-1">
+                  {stat.value}
+                </div>
+                <div className="text-sm text-muted-foreground font-medium">
+                  {stat.label}
+                </div>
+              </div>
+            ))}
+          </motion.div>
         </div>
       </section>
 
-      {/* Filter and Grid Section */}
-      <section className="py-20 sm:py-32">
-        <div className="container px-4">
-          {/* Filter */}
-          <div className="mb-12 space-y-6">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <h2 className="text-2xl font-bold">Filter Case Studies</h2>
-              <div className="flex flex-col gap-3 sm:flex-row">
-                <Select
-                  value={selectedIndustry}
-                  onValueChange={setSelectedIndustry}
-                >
-                  <SelectTrigger className="w-full sm:w-[180px]">
-                    <SelectValue placeholder="Select Industry" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {industries.map((industry) => (
-                      <SelectItem key={industry} value={industry}>
-                        {industry}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-
-                <Select
-                  value={selectedService}
-                  onValueChange={setSelectedService}
-                >
-                  <SelectTrigger className="w-full sm:w-[200px]">
-                    <SelectValue placeholder="Select Service" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {services.map((service) => (
-                      <SelectItem key={service} value={service}>
-                        {service}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-
-            {/* Active Filters */}
-            {(selectedIndustry !== "All Industries" ||
-              selectedService !== "All Services") && (
-              <div className="flex flex-wrap gap-2">
-                <span className="text-sm text-muted-foreground">
-                  Active filters:
-                </span>
-                {selectedIndustry !== "All Industries" && (
-                  <Badge
-                    variant="secondary"
-                    className="cursor-pointer"
-                    onClick={() => setSelectedIndustry("All Industries")}
-                  >
-                    {selectedIndustry} ×
-                  </Badge>
-                )}
-                {selectedService !== "All Services" && (
-                  <Badge
-                    variant="secondary"
-                    className="cursor-pointer"
-                    onClick={() => setSelectedService("All Services")}
-                  >
-                    {selectedService} ×
-                  </Badge>
-                )}
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="h-6 px-2 text-xs"
-                  onClick={() => {
-                    setSelectedIndustry("All Industries");
-                    setSelectedService("All Services");
-                  }}
-                >
-                  Clear all
-                </Button>
-              </div>
-            )}
-          </div>
-
-          {/* Grid */}
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {filteredCaseStudies.map((study, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                whileHover={{ y: -8 }}
+      {/* Case Studies Grid */}
+      <section className="py-12 sm:py-16 container px-4 mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {caseStudies.map((study, index) => (
+            <motion.div
+              key={study.slug}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: index * 0.1 }}
+              className="group relative flex flex-col h-full"
+            >
+              <Link
+                href={`/case-studies/${study.slug}`}
+                className="flex flex-col h-full"
               >
-                <Link
-                  href={`/case-studies/${study.slug}`}
-                  className="block h-full"
-                >
-                  <Card className="group relative overflow-hidden h-full glass border-primary/10 hover:border-primary/30 transition-all duration-500 hover:shadow-premium-lg cursor-pointer">
-                    <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-border/50 bg-muted">
+                  {/* Image Placeholder or Actual Image */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-accent/10 group-hover:scale-105 transition-transform duration-500" />
+                  {study.images && study.images[0] && (
+                    <div className="absolute inset-0">
+                      <div
+                        className={`w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-110`}
+                        style={{ backgroundImage: `url(${study.images[0]})` }}
+                      />
+                      <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors duration-500" />
+                    </div>
+                  )}
 
-                    <CardHeader className="relative z-10">
-                      <div className="flex items-center justify-between mb-4">
-                        <Badge className="bg-primary/10 text-primary border-primary/20">
-                          {study.industry}
-                        </Badge>
-                        <div className="flex items-center text-sm text-muted-foreground glass px-3 py-1 rounded-full">
-                          <Clock className="mr-1 h-3 w-3" />
-                          {study.timeline}
-                        </div>
-                      </div>
-                      <CardTitle className="text-xl group-hover:text-primary transition-colors duration-300 mb-3">
-                        {study.title}
-                      </CardTitle>
-                      <CardDescription className="text-base leading-relaxed">
-                        {study.summary}
-                      </CardDescription>
-                    </CardHeader>
+                  <div className="absolute top-4 left-4">
+                    <Badge className="bg-background/90 text-foreground backdrop-blur-sm border-none shadow-sm hover:bg-background">
+                      {study.industry}
+                    </Badge>
+                  </div>
+                </div>
 
-                    <CardContent className="relative z-10 space-y-6">
-                      {/* Services */}
-                      <div className="flex flex-wrap gap-2">
-                        {study.services.map((service, serviceIndex) => (
-                          <Badge
-                            key={serviceIndex}
-                            variant="outline"
-                            className="text-xs border-primary/20 hover:bg-primary/10 transition-colors duration-300"
-                          >
-                            {service}
-                          </Badge>
-                        ))}
-                      </div>
+                <div className="flex flex-col flex-1 pt-4">
+                  <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground mb-2">
+                    <Clock className="w-3.5 h-3.5" />
+                    <span>{study.timeline}</span>
+                  </div>
 
-                      {/* Results */}
-                      <div className="grid grid-cols-3 gap-3">
-                        {study.results
-                          .slice(0, 3)
-                          .map((result, resultIndex) => (
-                            <motion.div
-                              key={resultIndex}
-                              className="text-center p-3 rounded-2xl glass border-primary/10 group-hover:border-primary/20 transition-all duration-300"
-                              whileHover={{ scale: 1.02 }}
-                            >
-                              <div className="flex items-center justify-center mb-1">
-                                <TrendingUp className="h-3 w-3 text-primary mr-1" />
-                              </div>
-                              <div className="text-sm font-bold text-primary">
-                                {result.value}
-                              </div>
-                              <div className="text-xs text-muted-foreground">
-                                {result.metric}
-                              </div>
-                            </motion.div>
-                          ))}
-                      </div>
+                  <h3 className="text-2xl font-bold mb-2 group-hover:text-primary transition-colors duration-300">
+                    {study.title}
+                  </h3>
 
-                      {/* Tech Stack */}
-                      <div className="flex flex-wrap gap-2">
-                        {study.stack.slice(0, 4).map((tech, techIndex) => (
-                          <Badge
-                            key={techIndex}
-                            className="text-xs bg-muted/50 text-muted-foreground hover:bg-primary/10 hover:text-primary transition-colors duration-300"
-                          >
-                            {tech}
-                          </Badge>
-                        ))}
-                        {study.stack.length > 4 && (
-                          <Badge className="text-xs bg-muted/50 text-muted-foreground">
-                            +{study.stack.length - 4} more
-                          </Badge>
-                        )}
-                      </div>
+                  <p className="text-muted-foreground line-clamp-3 mb-4 flex-1">
+                    {study.summary}
+                  </p>
 
-                      {/* View Case Study Button */}
-                      <div className="pt-2">
-                        <Button
-                          variant="outline"
-                          className="w-full group-hover:bg-primary group-hover:text-primary-foreground transition-colors duration-300"
-                        >
-                          View Full Case Study
-                          <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform duration-300" />
-                        </Button>
-                      </div>
-                    </CardContent>
-                  </Card>
-                </Link>
-              </motion.div>
-            ))}
-          </div>
+                  {/* Key Result Highlight */}
+                  <div className="mb-4 p-4 rounded-xl bg-primary/5 border border-primary/10 group-hover:border-primary/20 transition-colors">
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-3xl font-bold text-primary">
+                        {study.results[0].value}
+                      </span>
+                      <span className="text-sm font-medium text-muted-foreground">
+                        {study.results[0].metric}
+                      </span>
+                    </div>
+                  </div>
 
-          {/* No Results Message */}
-          {filteredCaseStudies.length === 0 && (
-            <div className="text-center py-12">
-              <p className="text-xl text-muted-foreground mb-4">
-                No case studies match your filters
-              </p>
-              <Button
-                variant="outline"
-                onClick={() => {
-                  setSelectedIndustry("All Industries");
-                  setSelectedService("All Services");
-                }}
-              >
-                Clear Filters
-              </Button>
-            </div>
-          )}
+                  <div className="flex items-center text-sm font-semibold text-primary mt-auto">
+                    Read Case Study
+                    <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </div>
+              </Link>
+            </motion.div>
+          ))}
         </div>
       </section>
     </div>

@@ -11,7 +11,7 @@ interface CaseStudyResultsProps {
 
 export function CaseStudyResults({ results }: CaseStudyResultsProps) {
   return (
-    <section className="py-20 sm:py-32 bg-muted/30">
+    <section className="py-12 sm:py-16 bg-muted/30">
       <div className="container px-4">
         <div className="mx-auto max-w-4xl">
           <div className="text-center mb-12">
