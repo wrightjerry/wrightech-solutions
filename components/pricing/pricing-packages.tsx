@@ -13,7 +13,7 @@ import { Check, ArrowRight, Star } from "lucide-react";
 const packages = [
   {
     name: "SaaS MVP",
-    price: "$25,000 - $50,000",
+    price: "$5,000 - $10,000",
     duration: "8-12 weeks",
     description:
       "Launch your SaaS MVP with core features and subscription management",
@@ -36,7 +36,7 @@ const packages = [
   },
   {
     name: "SaaS Growth",
-    price: "$50,000 - $100,000",
+    price: "$10,000 - $25,000",
     duration: "12-16 weeks",
     description:
       "Scale your SaaS with integrations, automation, and customer success features",
@@ -61,7 +61,7 @@ const packages = [
   },
   {
     name: "Enterprise SaaS",
-    price: "$100,000+",
+    price: "$25,000+",
     duration: "16-24 weeks",
     description:
       "Enterprise-grade SaaS platform with advanced security, compliance, and scale",

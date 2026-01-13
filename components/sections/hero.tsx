@@ -21,7 +21,6 @@ import { useEffect, useState } from "react";
 
 const trustLogos = [
   { name: "CFI", src: "/CFI.png" },
-  { name: "Kefford Consulting", src: "/keffordconsult.png" },
   { name: "Purple Ghost AI", src: "/purpleghost.png" },
   { name: "CAPITALINGO", src: "/capitalingo.png" },
   { name: "ASK A FISH", src: "/askafish.png" },

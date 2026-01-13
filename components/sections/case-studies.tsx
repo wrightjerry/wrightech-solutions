@@ -26,20 +26,6 @@ const caseStudies = [
     icon: Rocket,
   },
   {
-    title: "AI Chatbot Consulting Platform - Kefford Playbooks",
-    industry: "Business Consulting",
-    description:
-      "Built 'A.C.T.' AI chatbot delivering personalized business consulting playbooks in 10 minutes with 60%+ conversion rates and 20-30% ROI guarantees.",
-    results: [
-      { metric: "Automation", value: "100%" },
-      { metric: "Conversion Rate", value: "60%+" },
-      { metric: "Delivery Time", value: "10 min" },
-    ],
-    technologies: ["Chatfuel", "Google Docs API", "Stripe", "OpenAI GPT-4"],
-    slug: "kefford-consulting-act-bot",
-    icon: Users,
-  },
-  {
     title: "Case Flow Investigator - AI Investigation Platform",
     industry: "Legal/Investigation",
     description:

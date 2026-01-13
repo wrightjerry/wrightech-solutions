@@ -14,9 +14,9 @@ export function AnnouncementBar() {
         <Sparkles className="w-3 h-3 sm:w-4 sm:h-4 flex-shrink-0" />
         <span className="font-medium">Limited Availability:</span>
         <span className="hidden sm:inline">
-          Accepting 3 new projects for Q4 2025
+          Accepting 3 new projects for Q1 2026
         </span>
-        <span className="sm:hidden">3 slots for Q4 2025</span>
+        <span className="sm:hidden">3 slots for Q1 2026</span>
         <a
           href="/contact"
           className="underline hover:no-underline ml-1 sm:ml-2 whitespace-nowrap"

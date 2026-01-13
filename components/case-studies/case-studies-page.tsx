@@ -10,7 +10,7 @@ import { FileText, TrendingUp, Users, Clock, ArrowRight } from "lucide-react";
 const stats = [
   {
     icon: FileText,
-    value: "3",
+    value: "2",
     label: "Featured Projects",
     color: "text-blue-600",
   },
@@ -22,7 +22,7 @@ const stats = [
   },
   {
     icon: Users,
-    value: "3",
+    value: "2",
     label: "Industries Transformed",
     color: "text-purple-600",
   },
@@ -56,34 +56,6 @@ const caseStudies = [
       { metric: "Quality Score", value: "96%" },
     ],
     images: ["/case-study-hqls.png"],
-  },
-  {
-    slug: "kefford-consulting-act-bot",
-    title: "AI Chatbot Consulting Platform - Kefford Playbooks",
-    summary:
-      "Built 'A.C.T.' AI chatbot delivering personalized business consulting playbooks in 10 minutes, automating $1,500-$4,000 sales with 60%+ conversion rates and 20-30% ROI guarantees.",
-    industry: "Business Consulting",
-    services: [
-      "AI Chatbots",
-      "Full-Stack Development",
-      "Automation",
-      "Multi-Agent Systems",
-    ],
-    stack: [
-      "Wix",
-      "Chatfuel",
-      "Google Docs API",
-      "Stripe",
-      "OpenAI GPT-4",
-      "Zapier",
-    ],
-    timeline: "8 weeks",
-    results: [
-      { metric: "Automation", value: "100%" },
-      { metric: "Conversion Rate", value: "60%+" },
-      { metric: "Time to Delivery", value: "10 min" },
-    ],
-    images: ["/case-study-kefford.png"],
   },
   {
     slug: "case-flow-investigator",
